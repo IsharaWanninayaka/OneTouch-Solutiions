@@ -1,22 +1,22 @@
 import React from "react";
 
 function Logo({ className = "", size = "normal" }) {
-  // size options: "sm" (h-8/h-9), "normal" (h-11/h-14), "lg" (h-14/h-18)
+  // size options: "sm" (h-10/h-11), "normal" (h-14/h-[68px]), "lg" (h-16/h-24)
   const logoHeights = {
-    sm: "h-8 md:h-9",
-    normal: "h-11 sm:h-12 md:h-14",
-    lg: "h-14 md:h-16 lg:h-20",
+    sm: "h-10 md:h-11",
+    normal: "h-14 sm:h-16 md:h-[68px]",
+    lg: "h-16 md:h-20 lg:h-24",
   };
 
   return (
-    <div className={`inline-flex items-center select-none cursor-pointer group py-1 ${className}`}>
+    <div className={`inline-flex items-center select-none cursor-pointer group ${className}`}>
       <img
-        src="/images/logo7.jpg"
+        src="/images/new-log_linkedin.png"
         alt="OneTouch Solutions"
-        className={`${logoHeights[size] || logoHeights.normal} w-auto object-contain mix-blend-multiply transition-all duration-300 group-hover:scale-[1.03]`}
+        className={`${logoHeights[size] || logoHeights.normal} w-auto object-contain transition-all duration-300 group-hover:scale-[1.03]`}
         onError={(e) => {
-          // Fallback to Logo3.png if logo7 fails to load
-          e.target.src = "/images/Logo3.png";
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = "/images/onetouch-logo-transparent.png";
         }}
       />
     </div>

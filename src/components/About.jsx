@@ -136,6 +136,10 @@ function About() {
   const [isLineVisible, setIsLineVisible] = useState(false);
   const [typedText, setTypedText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const inViewRef = useRef(false);
+  const lineVisibleRef = useRef(false);
+  const scrolledPastRef = useRef(false);
+  const statsInViewRef = useRef(false);
 
   // 1. Scroll detection for section arrival, stats entrance, action buttons, & delayed line reveal on lock
   useEffect(() => {
@@ -148,10 +152,17 @@ function About() {
 
       // Section enters view
       const inView = rect.top <= vh * 0.75 && rect.bottom > 120;
+      if (inView !== inViewRef.current) {
+        inViewRef.current = inView;
+        setIsInView(inView);
+      }
 
       // Delayed line reveal: ONLY triggers when image reaches near its lock position (top <= 140px)
       const lineActive = rect.top <= 140 && rect.bottom > 150;
-      setIsLineVisible(lineActive);
+      if (lineActive !== lineVisibleRef.current) {
+        lineVisibleRef.current = lineActive;
+        setIsLineVisible(lineActive);
+      }
 
       // Scrolled down towards the action buttons area (slightly above buttons)
       let scrolledDown = false;
@@ -161,17 +172,20 @@ function About() {
       } else {
         scrolledDown = rect.top < -650;
       }
+      if (scrolledDown !== scrolledPastRef.current) {
+        scrolledPastRef.current = scrolledDown;
+        setIsScrolledPast(scrolledDown);
+      }
 
       // Trigger count once when stats row enters into viewport (does not reset when scrolling up)
-      if (statsRef.current) {
+      if (!statsInViewRef.current && statsRef.current) {
         const statsRect = statsRef.current.getBoundingClientRect();
         if (statsRect.top <= vh * 0.90 && statsRect.bottom >= 0) {
+          statsInViewRef.current = true;
           setStatsInView(true);
         }
       }
 
-      setIsInView(inView);
-      setIsScrolledPast(scrolledDown);
       ticking = false;
     };
 
@@ -367,9 +381,11 @@ function About() {
                     }}
                   >
                     <img
-                      src="/images/about-office.jpg"
+                      src="/images/about-office.png"
                       alt="OneTouch Solutions Office"
-                      className="w-full h-full object-cover object-center pointer-events-none select-none"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-[26%_center] pointer-events-none select-none"
                       draggable={false}
                       onContextMenu={(e) => e.preventDefault()}
                       onDragStart={(e) => e.preventDefault()}
@@ -380,7 +396,8 @@ function About() {
                         pointerEvents: "none",
                       }}
                       onError={(e) => {
-                        e.target.src = "/images/about-office-team.jpg";
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/images/onetouch-reception.jpg";
                       }}
                     />
                   </div>

@@ -113,6 +113,8 @@ function LearnMoreAboutUs() {
                   <img
                     src="/images/iot.png"
                     alt="IoT Systems"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-80 object-cover"
                   />
                   <div className="p-6 bg-slate-900">

@@ -1,22 +1,23 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
-// Rounded-corner "fillets" that blend notches into the card/footer edge.
+// Rounded-corner "fillets" that blend notches into the card/footer edge (2px bleed eliminates subpixel borders).
 const R = 28;
+const B = R + 2;
 const filletPaths = {
-  tr: `M0,0 L${R},0 A${R},${R} 0 0 0 0,${R} Z`,
-  bl: `M0,0 L0,${R} A${R},${R} 0 0 0 ${R},0 Z`,
-  br: `M0,${R} L${R},${R} L${R},0 A${R},${R} 0 0 1 0,${R} Z`,
-  tl: `M${R},0 L0,0 L0,${R} A${R},${R} 0 0 1 ${R},0 Z`,
+  tr: `M0,0 L${B},0 L${B},2 A${R},${R} 0 0 0 2,${B} L0,${B} Z`,
+  bl: `M0,0 L2,0 A${R},${R} 0 0 0 ${B},${R} L${B},${B} L0,${B} Z`,
+  br: `M${B},0 L${R},0 A${R},${R} 0 0 1 0,${R} L0,${B} L${B},${B} Z`,
+  tl: `M${B},0 L0,0 L0,${B} L2,${B} A${R},${R} 0 0 1 ${B},2 Z`,
 };
 
 function Fillet({ at = "tr", style, fill = "#ffffff" }) {
   return (
     <svg
-      className="absolute pointer-events-none"
-      width={R}
-      height={R}
-      viewBox={`0 0 ${R} ${R}`}
+      className="absolute pointer-events-none block"
+      width={B}
+      height={B}
+      viewBox={`0 0 ${B} ${B}`}
       style={style}
       aria-hidden="true"
     >
@@ -26,7 +27,7 @@ function Fillet({ at = "tr", style, fill = "#ffffff" }) {
 }
 
 const linkClass =
-  "text-slate-300/80 hover:text-sky-300 hover:translate-x-1 transition-all duration-200 text-left";
+  "text-slate-300/80 hover:text-sky-300 hover:translate-x-1 transition-all duration-200 text-left focus:outline-none focus-visible:text-sky-300 focus-visible:underline";
 
 const socials = [
   {
@@ -88,22 +89,23 @@ const productLinks = [
 
 const Footer = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleNav = (path) => {
     if (path.startsWith("#")) {
-      const element = document.querySelector(path);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+      if (location.pathname === "/") {
+        const element = document.querySelector(path);
+        if (element) {
+          const y = element.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
       } else {
-        navigate("/");
-        setTimeout(() => {
-          const el = document.querySelector(path);
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-        }, 300);
+        navigate("/", { state: { scrollTo: path } });
       }
+    } else if (location.pathname === path) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       navigate(path);
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -121,54 +123,33 @@ const Footer = () => {
 
   return (
     <footer className="w-full text-slate-300 relative select-none bg-white pl-3 sm:pl-5 md:pl-7 lg:pl-8 pr-0 pt-2 sm:pt-3 md:pt-4 pb-3 sm:pb-5">
-      {/* Framed footer card (extends fully to the right edge, no right white gap) */}
-      <div
-        className="relative w-full rounded-l-[28px] sm:rounded-l-[36px] rounded-r-none overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(130% 100% at 50% 0%, #0c1938 0%, #070e22 50%, #020617 100%)",
-        }}
-      >
-        {/* Ambient top glow & neon line (starts after notch on desktop) */}
-        <div className="absolute top-0 left-0 lg:left-[42%] right-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent shadow-[0_0_15px_rgba(56,189,248,0.4)] z-10" />
-        <div className="absolute -top-24 left-[55%] w-96 h-48 bg-blue-600/10 blur-[95px] rounded-full pointer-events-none" />
-        <div className="absolute -top-24 right-1/4 w-96 h-48 bg-sky-500/10 blur-[95px] rounded-full pointer-events-none" />
-
-        {/* Top-left notch: pure white matching review section white */}
+      <div className="relative w-full">
+        {/* Framed footer card (overflow-hidden only clips the dark card, gradients, and watermark) */}
         <div
-          className="hidden lg:block absolute top-0 left-0 z-30 pointer-events-none select-none"
-          style={{ width: "42%", height: "56px" }}
-        >
-          <div
-            className="w-full h-full relative rounded-br-[28px]"
-            style={{ backgroundColor: "#ffffff" }}
-          >
-            {/* Where the notch meets the top edge (right side) */}
-            <Fillet
-              style={{ position: "absolute", left: "calc(100% - 1px)", top: 0 }}
-              fill="#ffffff"
-            />
-            {/* Where the notch meets the card's left edge (below) */}
-            <Fillet
-              style={{ position: "absolute", left: 0, top: "calc(100% - 1px)" }}
-              fill="#ffffff"
-            />
-          </div>
-        </div>
-
-        {/* Luminous ridge line – only along the flat part of the notch bottom */}
-        <div
-          className="hidden lg:block absolute z-10 pointer-events-none"
+          className="relative w-full rounded-l-[28px] sm:rounded-l-[36px] rounded-r-none overflow-hidden"
           style={{
-            top: "56px",
-            left: "28px",
-            width: "calc(42% - 56px)",
-            height: "1px",
             background:
-              "linear-gradient(90deg, rgba(56,189,248,0) 0%, rgba(56,189,248,0.5) 40%, rgba(56,189,248,0.6) 100%)",
-            boxShadow: "0 0 10px rgba(56,189,248,0.4)",
+              "radial-gradient(130% 100% at 50% 0%, #0c1938 0%, #070e22 50%, #020617 100%)",
           }}
-        />
+        >
+          {/* Ambient top glow & neon line (starts smoothly after the top-left notch curve on desktop) */}
+          <div className="hidden lg:block absolute top-0 left-[calc(42%+28px)] right-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent shadow-[0_0_15px_rgba(56,189,248,0.4)] z-10" />
+          <div className="absolute -top-24 left-[55%] w-96 h-48 bg-blue-600/10 blur-[95px] rounded-full pointer-events-none" />
+          <div className="absolute -top-24 right-1/4 w-96 h-48 bg-sky-500/10 blur-[95px] rounded-full pointer-events-none" />
+
+          {/* Luminous ridge line – only along the flat part of the notch bottom */}
+          <div
+            className="hidden lg:block absolute z-10 pointer-events-none"
+            style={{
+              top: "56px",
+              left: "28px",
+              width: "calc(42% - 56px)",
+              height: "1px",
+              background:
+                "linear-gradient(90deg, rgba(56,189,248,0) 0%, rgba(56,189,248,0.5) 40%, rgba(56,189,248,0.6) 100%)",
+              boxShadow: "0 0 10px rgba(56,189,248,0.4)",
+            }}
+          />
 
 
 
@@ -177,79 +158,122 @@ const Footer = () => {
           {/* Top grid: brand + 3 menu columns */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-slate-800/80">
             {/* Left: headline, text, socials */}
-            <div className="lg:col-span-5 space-y-6">
-              <h3 className="text-xl sm:text-2xl lg:text-[1.65rem] font-semisemibold  text-white tracking-tight leading-snug">
-                Empowering global growth with modern FinTech & digital systems.
+            <div className="lg:col-span-5 space-y-5">
+              <h3 className="text-2xl sm:text-[1.65rem] lg:text-[1.8rem] font-semibold text-white tracking-[-0.02em] leading-[1.28] max-w-md">
+                Engineering reliable software, AI, and{" "}
+                <span className="text-sky-400">IoT systems</span> for ambitious businesses.
               </h3>
 
-              <p className="text-sm text-slate-300/80 max-w-md leading-relaxed">
-                We specialize in custom financial software development, enterprise
-                business modules, and high-performance digital platforms tailored
-                for your business success.
+              <p className="text-sm sm:text-[15px] text-slate-300/85 max-w-md leading-[1.7]">
+                From custom web platforms and mobile applications to enterprise
+                cloud architectures and connected hardware, we build scalable
+                digital products engineered to perform.
               </p>
 
-              <div className="flex items-center gap-6 sm:gap-7 pt-2">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sky-400 hover:text-white transition-all duration-300 hover:scale-125 hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.9)]"
-                    aria-label={s.label}
-                  >
-                    <i className={`${s.icon} ${s.size}`}></i>
-                  </a>
-                ))}
+                <div className="flex items-center gap-6 sm:gap-7 pt-2">
+                  {socials.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-400 hover:text-white transition-all duration-300 hover:scale-125 hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.9)]"
+                      aria-label={s.label}
+                    >
+                      <i className={`${s.icon} ${s.size}`}></i>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right: navigation columns */}
+              <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-6 lg:pl-6">
+                <div>
+                  <h4 className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-5">
+                    MENU
+                  </h4>
+                  {renderLinks(menuLinks)}
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-5">
+                    LEGAL
+                  </h4>
+                  {renderLinks(legalLinks)}
+                </div>
+
+                <div className="col-span-2 sm:col-span-1">
+                  <h4 className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-5">
+                    MORE PRODUCTS
+                  </h4>
+                  {renderLinks(productLinks)}
+                </div>
               </div>
             </div>
 
-            {/* Right: navigation columns */}
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-6 lg:pl-6">
-              <div>
-                <h4 className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-5">
-                  MENU
-                </h4>
-                {renderLinks(menuLinks)}
-              </div>
+            {/* Bottom line */}
+            <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 relative z-20 pr-0 sm:pr-80">
+              <p>© {new Date().getFullYear()} OneTouch Solutions. All rights reserved.</p>
+              <div className="flex items-center gap-6">
 
-              <div>
-                <h4 className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-5">
-                  LEGAL
-                </h4>
-                {renderLinks(legalLinks)}
-              </div>
-
-              <div className="col-span-2 sm:col-span-1">
-                <h4 className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-5">
-                  MORE PRODUCTS
-                </h4>
-                {renderLinks(productLinks)}
               </div>
             </div>
           </div>
 
-          {/* Bottom line */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 relative z-20 pr-0 sm:pr-80">
-            <p>© {new Date().getFullYear()} OneTouch Solutions. All rights reserved.</p>
-            <div className="flex items-center gap-6">
-              
-            </div>
+          {/* Giant background watermark */}
+          <div
+            className="absolute -bottom-3 sm:-bottom-6 md:-bottom-8 lg:-bottom-10 left-0 right-0 text-center pointer-events-none select-none overflow-hidden z-0"
+            aria-hidden="true"
+          >
+            <span className="text-[13vw] sm:text-[12vw] md:text-[10.5vw] font-black uppercase text-white/[0.035] tracking-widest leading-none font-sans block whitespace-nowrap">
+              ONETOUCH
+            </span>
           </div>
         </div>
 
-        {/* Bottom-Right Curved Notch with Official OneTouch Logo (Matches User Design Drawing) */}
+        {/* Top-left notch: outside overflow-hidden so 2px bleed covers dark card edge with zero thin border */}
         <div
-          className="absolute bottom-0 right-0 z-30 select-none pointer-events-auto"
+          className="hidden lg:block absolute z-30 pointer-events-none select-none"
+          style={{ top: "-2px", left: "-2px", width: "calc(42% + 2px)", height: "58px" }}
         >
           <div
-            className="h-[68px] sm:h-[74px] md:h-[78px] relative rounded-tl-[32px] sm:rounded-tl-[36px] flex items-center px-6 sm:px-8 md:px-10"
+            className="w-full h-full relative rounded-br-[28px]"
+            style={{ backgroundColor: "#ffffff" }}
+          >
+            {/* Where the notch meets the top edge (right side) */}
+            <Fillet
+              at="tr"
+              style={{ left: "calc(100% - 2px)", top: 0 }}
+              fill="#ffffff"
+            />
+            {/* Where the notch meets the card's left edge (below) */}
+            <Fillet
+              at="tr"
+              style={{ left: 0, top: "calc(100% - 2px)" }}
+              fill="#ffffff"
+            />
+          </div>
+        </div>
+
+        {/* Bottom-Right Curved Notch with Official OneTouch Logo (outside overflow-hidden for seamless edges) */}
+        <div
+          className="absolute -bottom-[2px] -right-[2px] z-30 select-none pointer-events-auto"
+        >
+          <div
+            className="h-[70px] sm:h-[76px] md:h-[80px] relative rounded-tl-[28px] sm:rounded-tl-[32px] flex items-center px-6 sm:px-8 md:px-10"
             style={{ backgroundColor: "#ffffff" }}
           >
             {/* Inverted fillet at the bottom-left where notch meets the card bottom edge */}
             <Fillet
               at="br"
-              style={{ position: "absolute", left: "-28px", bottom: 0 }}
+              style={{ left: "-28px", bottom: 0 }}
+              fill="#ffffff"
+            />
+
+            {/* Inverted fillet at the top-right where notch meets the card right edge */}
+            <Fillet
+              at="br"
+              style={{ right: 0, top: "-28px" }}
               fill="#ffffff"
             />
 
@@ -261,25 +285,16 @@ const Footer = () => {
               aria-label="OneTouch Solutions Home"
             >
               <img
-                src="/images/onetouch-logo-transparent.png"
+                src="/images/new-log_linkedin.png"
                 alt="OneTouch Solutions"
-                className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-14 sm:h-16 md:h-[68px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 onError={(e) => {
-                  e.target.src = "/images/logo7.jpg";
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/images/onetouch-logo-transparent.png";
                 }}
               />
             </button>
           </div>
-        </div>
-
-        {/* Giant background watermark */}
-        <div
-          className="absolute -bottom-3 sm:-bottom-6 md:-bottom-8 lg:-bottom-10 left-0 right-0 text-center pointer-events-none select-none overflow-hidden z-0"
-          aria-hidden="true"
-        >
-          <span className="text-[13vw] sm:text-[12vw] md:text-[10.5vw] font-black uppercase text-white/[0.035] tracking-widest leading-none font-sans block whitespace-nowrap">
-            ONETOUCH
-          </span>
         </div>
       </div>
     </footer>

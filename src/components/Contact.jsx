@@ -283,7 +283,6 @@ function Contact() {
     { href: "https://www.instagram.com/ishar_a675?igsh=MTg2ZnBwemw4dDVuMA%3D%3D&utm_source=qr", icon: "fab fa-instagram", label: "Instagram" },
   ];
 
-  const labelClass = "block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5";
   const iconBox =
     "w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blue-50 text-blue-600 border border-blue-200/80 flex items-center justify-center flex-shrink-0 text-sm";
 

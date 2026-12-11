@@ -4,135 +4,164 @@ import React, { useState, useEffect, useRef } from "react";
 const reviewsData = [
   {
     id: 0,
-    name: "Becky Nelson",
-    role: "Product Director, CloudFlow",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "BN",
-    avatarBg: "from-purple-500 to-indigo-600",
+    name: "Rvindu Jay",
+    role: "Founder, JayCorp Digital",
+    image: "/images/ravindu%20.png",
+    fallbackInitials: "RJ",
+    avatarBg: "from-blue-500 to-indigo-600",
     rating: 5,
     date: "2 weeks ago",
     quote:
-      "OneTouch Solutions engineered our entire cloud platform from scratch. Their team delivered scalable architecture, real-time telemetry, and an exceptional user experience right on schedule. Truly exceptional engineering.",
+      "We hired OneTouch Solutions to rebuild our company website and online booking flow. Communication was straightforward from day one, and they delivered on time without any hidden surprises. Really happy with how fast the site loads now.",
     pos: { left: "1%", top: "12%", size: "w-12 h-12", delay: "0s", parallax: 0.25 },
   },
   {
     id: 1,
-    name: "David Miller",
-    role: "Director of Logistics, GlobalTrans",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "DM",
-    avatarBg: "from-blue-500 to-cyan-600",
+    name: "Nimesh.M",
+    role: "Operations Manager, LankaTrade",
+    image: "/images/Nimesh%20M.png",
+    fallbackInitials: "NM",
+    avatarBg: "from-sky-500 to-cyan-600",
     rating: 5,
     date: "3 weeks ago",
     quote:
-      "Their team built our enterprise fleet tracking and route dispatch system. We achieved 100% uptime, zero latency, and our delivery efficiency jumped by over 30%. They are true engineering masters.",
+      "They built a custom inventory and billing system to replace all the spreadsheets we used to manage manually. Took our staff a couple of weeks to adjust, and their team walked us through every step patiently. Solid work.",
     pos: { left: "18%", top: "25%", size: "w-14 h-14", delay: "1.2s", parallax: -0.2 },
   },
   {
     id: 2,
-    name: "Dr. Asanka Wijesinghe",
-    role: "Agritech Lead, AgroCare",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "AW",
-    avatarBg: "from-emerald-500 to-teal-700",
+    name: "Malshi Wijesekara",
+    role: "Co-Owner, Aura Retail",
+    image: "/images/malshi.jpeg",
+    fallbackInitials: "MW",
+    avatarBg: "from-purple-500 to-indigo-600",
     rating: 5,
     date: "1 month ago",
     quote:
-      "Revolutionary IoT sensors and mobile crop tracking app! The offline data collection and hardware sync work seamlessly in remote agricultural fields. Highest recommendation for smart IoT systems.",
+      "Very reliable team to work with. We needed an order portal and mobile app for our customers, and they actually listened to our feedback during each check-in. Even after launch, small tweaks are handled quickly.",
     pos: { left: "1%", top: "58%", size: "w-11 h-11", delay: "2.4s", parallax: 0.18 },
   },
   {
     id: 3,
-    name: "Elena Rostova",
-    role: "VP of Product, SwiftFood",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "ER",
-    avatarBg: "from-amber-500 to-rose-600",
+    name: "Namal Sadun",
+    role: "Director, Ceylon Transit",
+    image: "/images/Namal%20Sadun.png",
+    fallbackInitials: "NS",
+    avatarBg: "from-emerald-500 to-teal-700",
     rating: 5,
     date: "1 month ago",
     quote:
-      "Working with OneTouch Solutions was a game-changer for our multi-vendor food platform. High-speed checkout, flawless payment processing, clean code, and stellar post-launch support.",
+      "Good experience overall. They handled both our Android app and backend API setup cleanly. Whenever we asked for adjustments to the admin dashboard layout, the developers understood what we needed right away.",
     pos: { left: "19%", top: "45%", size: "w-7 h-7", delay: "1.8s", parallax: -0.15 },
   },
   {
     id: 4,
-    name: "Nuwan Perera",
-    role: "CTO, RetailNexus Global",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "NP",
+    name: "Viraj",
+    role: "Engineering Lead, SmartWarehouse",
+    image: "/images/Viraj.jpeg",
+    fallbackInitials: "V",
     avatarBg: "from-indigo-500 to-blue-700",
     rating: 5,
     date: "2 months ago",
     quote:
-      "Incredible full-stack capability! They transformed our legacy inventory system into a modern, lightning-fast cloud ERP within weeks. Clear communication and rock-solid architecture.",
+      "Worked with OneTouch on an IoT sensor dashboard for our storage units. Getting reliable live readings without dropouts was our biggest headache before, and their engineers sorted it out cleanly.",
     pos: { left: "10%", top: "82%", size: "w-10 h-10", delay: "0.6s", parallax: 0.22 },
   },
   {
     id: 5,
-    name: "Marcus Vance",
-    role: "IoT Systems Engineer, SmartGrid",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "MV",
+    name: "Salvic C",
+    role: "Product Lead, FreshCart",
+    image: "/images/Salvic%20C.jpeg",
+    fallbackInitials: "SC",
     avatarBg: "from-teal-500 to-emerald-700",
     rating: 5,
     date: "2 months ago",
     quote:
-      "Top-tier embedded IoT and firmware engineering. They bridged our microcontroller boards with real-time cloud telemetry dashboards with zero packet loss. One of the best tech studios we've partnered with.",
+      "Great attention to detail on UI and speed. Our old web app felt clunky on mobile phones, and after their redesign customers complete checkout much faster. Definitely worth the investment.",
     pos: { right: "1%", top: "14%", size: "w-14 h-14", delay: "0.9s", parallax: -0.25 },
   },
   {
     id: 6,
-    name: "Kavinda Jayasuriya",
-    role: "Co-Founder, SimLogic Labs",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "KJ",
-    avatarBg: "from-sky-500 to-indigo-700",
+    name: "J Dissanayaka",
+    role: "Managing Partner, JD Associates",
+    image: "/images/J%20Dissanayaka.png",
+    fallbackInitials: "JD",
+    avatarBg: "from-amber-500 to-rose-600",
     rating: 5,
     date: "3 months ago",
     quote:
-      "The interactive digital circuit and boolean logic simulator they developed exceeded all our expectations. Exceptional UI/UX, intuitive design, and microsecond hardware response latency.",
+      "Professional and easy to reach when you need help. They migrated our legacy client records onto a cloud web platform with zero data loss and explained every technical choice in plain terms.",
     pos: { right: "19%", top: "28%", size: "w-7 h-7", delay: "2.1s", parallax: 0.16 },
   },
   {
     id: 7,
-    name: "Sanduni Fernando",
-    role: "Operations Lead, Ceylon Delivery",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "SF",
-    avatarBg: "from-fuchsia-500 to-purple-700",
+    name: "Naveed H",
+    role: "Owner, MetroMart Group",
+    image: "/images/Naveed%20H.jpeg",
+    fallbackInitials: "NH",
+    avatarBg: "from-sky-500 to-indigo-700",
     rating: 5,
     date: "3 months ago",
     quote:
-      "From initial UI/UX wireframes to Google Play Store & iOS App Store deployment, their execution was flawless. Fluid animations, rock-solid security, and an enthusiastic engineering team.",
+      "Partnered with them for a multi-branch POS and daily reporting tool. Everything stays in sync across our outlets, and having automated evening summaries saves me at least an hour every day.",
     pos: { right: "1%", top: "52%", size: "w-12 h-12", delay: "1.5s", parallax: -0.18 },
   },
   {
     id: 8,
-    name: "Michael Thorne",
-    role: "Head of Innovation, Vertex Digital",
-    image: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "MT",
+    name: "Dananjaya N",
+    role: "Founder, QuickDrop Logistics",
+    image: "/images/Dananjaya.jpeg",
+    fallbackInitials: "DN",
     avatarBg: "from-rose-500 to-pink-700",
     rating: 5,
     date: "4 months ago",
     quote:
-      "Super responsive team with deep technical mastery in React, Node.js, and cloud ecosystems. They act like true strategic partners and innovative problem solvers, not just contractors.",
+      "Fair pricing and clean development work. They built our rider tracking app and integrated SMS alerts properly. Would gladly recommend them if you want a dependable team that actually delivers.",
     pos: { right: "19%", top: "60%", size: "w-8 h-8", delay: "2.7s" },
   },
   {
     id: 9,
-    name: "Sarah Jenkins",
-    role: "Engineering Director, Apex Automations",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&auto=format&fit=crop&q=80",
-    fallbackInitials: "SJ",
+    name: "Tharaka Nuwan",
+    role: "IT Coordinator, Crestline Holdings",
+    image: "/images/Tharaka%20Nuwan.png",
+    fallbackInitials: "TN",
     avatarBg: "from-violet-500 to-indigo-800",
     rating: 5,
     date: "5 months ago",
     quote:
-      "Exceptional code quality, comprehensive architectural documentation, and robust cyber-security standards. OneTouch Solutions is our trusted studio for mission-critical software ecosystems.",
+      "Had a smooth experience building our custom ERP module with OneTouch Solutions. They stuck to the agreed schedule, tested everything thoroughly before going live, and didn't disappear after handover.",
     pos: { right: "10%", top: "82%", size: "w-10 h-10", delay: "1.8s", parallax: -0.2 },
   },
 ];
+
+function ReviewAvatar({ review, imgClassName = "w-full h-full object-cover", textClassName = "text-xs" }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [review.image]);
+
+  if (review.image && !imgFailed) {
+    return (
+      <img
+        src={review.image}
+        alt={review.name}
+        loading="lazy"
+        decoding="async"
+        className={imgClassName}
+        onError={() => setImgFailed(true)}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={`w-full h-full rounded-full bg-gradient-to-br ${review.avatarBg} text-white font-bold flex items-center justify-center select-none ${textClassName}`}
+    >
+      {review.fallbackInitials}
+    </div>
+  );
+}
 
 // 5 Golden Stars with Micro-Animation
 function StarRating() {
@@ -331,20 +360,11 @@ function GoogleReviews() {
                     animationDelay: rev.pos.delay,
                   }}
                 >
-                  <img
-                    src={rev.image}
-                    alt={rev.name}
-                    className="w-full h-full object-cover select-none pointer-events-none"
-                    onError={(e) => {
-                      e.target.style.display = "none";
-                      e.target.nextSibling.style.display = "flex";
-                    }}
+                  <ReviewAvatar
+                    review={rev}
+                    imgClassName="w-full h-full object-cover object-top select-none pointer-events-none"
+                    textClassName="text-xs"
                   />
-                  <div
-                    className={`w-full h-full rounded-full bg-gradient-to-br ${rev.avatarBg} text-white font-bold text-xs hidden items-center justify-center`}
-                  >
-                    {rev.fallbackInitials}
-                  </div>
                 </div>
               </div>
             );
@@ -372,10 +392,10 @@ function GoogleReviews() {
                     : "opacity-60 hover:opacity-100"
                     }`}
                 >
-                  <img
-                    src={rev.image}
-                    alt={rev.name}
-                    className="w-full h-full rounded-full object-cover"
+                  <ReviewAvatar
+                    review={rev}
+                    imgClassName="w-full h-full rounded-full object-cover object-top"
+                    textClassName="text-xs"
                   />
                 </button>
               );
@@ -412,21 +432,15 @@ function GoogleReviews() {
             {/* Central White Disc Frame */}
             <div className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-white p-1.5 shadow-[0_16px_40px_rgba(15,23,42,0.10)] ring-8 ring-indigo-50/80 relative flex items-center justify-center z-20">
               <div className="w-full h-full rounded-full overflow-hidden relative">
-                <img
-                  src={currentReview.image}
-                  alt={currentReview.name}
-                  className={`w-full h-full object-cover rounded-full transition-all duration-300 ease-out transform ${isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"
-                    }`}
-                  onError={(e) => {
-                    e.target.style.display = "none";
-                    e.target.nextSibling.style.display = "flex";
-                  }}
+                <ReviewAvatar
+                  review={currentReview}
+                  imgClassName={`w-full h-full object-cover object-top rounded-full transition-all duration-300 ease-out transform ${
+                    isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"
+                  }`}
+                  textClassName={`text-2xl font-extrabold transition-all duration-300 ease-out transform ${
+                    isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"
+                  }`}
                 />
-                <div
-                  className={`w-full h-full rounded-full bg-gradient-to-br ${currentReview.avatarBg} text-white font-extrabold text-2xl hidden items-center justify-center`}
-                >
-                  {currentReview.fallbackInitials}
-                </div>
               </div>
             </div>
 

@@ -1,17 +1,21 @@
 import React, { useState, useEffect } from "react";
 
-function Loading({ onComplete, duration = 3500 }) {
+function Loading({ onComplete, duration = 1400 }) {
   const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
+    let exitTimer;
     const timer = setTimeout(() => {
       setIsExiting(true);
-      setTimeout(() => {
+      exitTimer = setTimeout(() => {
         if (onComplete) onComplete();
-      }, 600); // smooth fade out transition
+      }, 500);
     }, duration);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (exitTimer) clearTimeout(exitTimer);
+    };
   }, [duration, onComplete]);
 
   const wordOne = "One".split("");
@@ -20,7 +24,7 @@ function Loading({ onComplete, duration = 3500 }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white select-none transition-opacity duration-700 ease-out ${
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white select-none transition-opacity duration-500 ease-out ${
         isExiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >

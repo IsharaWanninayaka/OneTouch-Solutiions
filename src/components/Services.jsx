@@ -8,14 +8,19 @@ function Services() {
   const cardRefs = useRef([]);
   const [isVisible, setIsVisible] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
+  const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef(null);
 
   // Scroll Intersection Observer for smooth entrance reveal
   useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.unobserve(node);
         }
       },
       {
@@ -24,14 +29,10 @@ function Services() {
       }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(node);
 
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      observer.unobserve(node);
     };
   }, []);
 
@@ -49,20 +50,26 @@ function Services() {
       const rect = sectionRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight || document.documentElement.clientHeight;
 
-      // 1. Mark scrolling active to prevent accidental hover card popups while moving
-      setIsScrolling(true);
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
+      // 1. Mark scrolling active ONLY when this section is near/in viewport to avoid unnecessary re-renders
+      if (rect.top < windowHeight && rect.bottom > 0) {
+        if (!isScrollingRef.current) {
+          isScrollingRef.current = true;
+          setIsScrolling(true);
+        }
+        if (scrollTimeoutRef.current) {
+          clearTimeout(scrollTimeoutRef.current);
+        }
+        scrollTimeoutRef.current = setTimeout(() => {
+          isScrollingRef.current = false;
+          setIsScrolling(false);
+        }, 120);
       }
-      scrollTimeoutRef.current = setTimeout(() => {
-        setIsScrolling(false);
-      }, 120);
 
       // 2. Measure parallax target offset when in/near viewport
       if (rect.top < windowHeight && rect.bottom > 0) {
         const isDesktop = window.innerWidth >= 640;
         const progress = (windowHeight - rect.top) / (windowHeight + rect.height);
-        
+
         // Fluid, balanced zig-zag travel range (+/- 45px on desktop, clean natural on mobile)
         const travelRange = isDesktop ? 90 : 0;
         targetOffset = (progress - 0.5) * travelRange;
@@ -133,35 +140,35 @@ function Services() {
       icon: "fas fa-globe",
       title: "Web Development",
       category: "Frontend & Full Stack",
-      image: "/images/service-web.jpg",
+      image: "/images/custom%20web%20application.png",
       fallbackImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
       description:
         "High-performance websites and web applications built with modern frontend frameworks, optimized for SEO, speed, and conversion.",
       tech: ["React", "Next.js", "TailwindCSS"],
     },
     {
-      id: "custom-web",
-      code: "02",
-      icon: "fas fa-laptop-code",
-      title: "Custom Web Applications",
-      category: "Enterprise Software",
-      image: "/images/service-erp.jpg",
-      fallbackImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-      description:
-        "Tailored enterprise platforms built to automate business workflows, manage data, and scale securely on modern cloud infrastructure.",
-      tech: ["Node.js", "MongoDB", "PostgreSQL"],
-    },
-    {
       id: "mobile-apps",
-      code: "03",
+      code: "02",
       icon: "fas fa-mobile-alt",
       title: "Mobile App Development",
       category: "iOS & Android",
-      image: "/images/service-mobile.jpg",
+      image: "/images/mobile%20app.png",
       fallbackImage: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
       description:
         "Native and cross-platform mobile solutions designed to deliver seamless user experiences, fluid animations, and reliable offline capabilities.",
       tech: ["Flutter", "React Native", "Firebase"],
+    },
+    {
+      id: "custom-web",
+      code: "03",
+      icon: "fas fa-laptop-code",
+      title: "Custom Web Applications",
+      category: "Enterprise Software",
+      image: "/images/ERP%20System%20.png",
+      fallbackImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+      description:
+        "Tailored enterprise platforms built to automate business workflows, manage data, and scale securely on modern cloud infrastructure.",
+      tech: ["Node.js", "MongoDB", "PostgreSQL"],
     },
     {
       id: "iot-hardware",
@@ -169,7 +176,7 @@ function Services() {
       icon: "fas fa-microchip",
       title: "Software + Hardware (IoT)",
       category: "Embedded & Hardware",
-      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+      image: "/images/software+hardware.png",
       fallbackImage: "/images/iot.png",
       description:
         "End-to-end IoT engineering combining custom firmware, microcontroller sensors, and cloud software for real-world automation.",
@@ -187,9 +194,8 @@ function Services() {
 
         {/* Section Header */}
         <div
-          className={`text-center max-w-4xl mx-auto mb-12 md:mb-16 transition-all duration-700 ease-out transform ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
+          className={`text-center max-w-4xl mx-auto mb-12 md:mb-16 transition-all duration-700 ease-out transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-5 leading-[1.15]">
             Comprehensive Digital{" "}
@@ -211,9 +217,8 @@ function Services() {
 
         {/* Dynamic Zig-Zag Scroll Parallax Cards Grid */}
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-7 pb-16 pt-6 ${
-            isScrolling ? "scrolling-active pointer-events-none" : ""
-          }`}
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-7 pb-16 pt-6 ${isScrolling ? "scrolling-active pointer-events-none" : ""
+            }`}
         >
           {services.map((service, index) => {
             return (
@@ -235,9 +240,12 @@ function Services() {
                   <img
                     src={service.image}
                     alt={service.title}
+                    loading="lazy"
+                    decoding="async"
                     onError={(e) => {
-                      if (service.fallbackImage && e.target.src !== service.fallbackImage) {
-                        e.target.src = service.fallbackImage;
+                      e.currentTarget.onerror = null;
+                      if (service.fallbackImage && e.currentTarget.src !== service.fallbackImage) {
+                        e.currentTarget.src = service.fallbackImage;
                       }
                     }}
                     className="bedim__img"

@@ -155,59 +155,97 @@ const InkWord = memo(function InkWord() {
 
 const PAD = "px-6 sm:px-10 lg:px-[7.5%]";
 
+const SPLINE_SCRIPT_URL = "https://cdn.spline.design/@splinetool/viewer@2.0.65/build/spline-viewer.js";
+
 function Services2() {
   const navigate = useNavigate();
   const [page, setPage] = useState(0);
-  const [isIdleInView, setIsIdleInView] = useState(false);
+  const [isSplineInView, setIsSplineInView] = useState(false);
+  const [splineReady, setSplineReady] = useState(() =>
+    typeof window !== "undefined" && Boolean(window.customElements?.get("spline-viewer"))
+  );
   const splineRef = useRef(null);
   const sectionRef = useRef(null);
-  const scrollTimeoutRef = useRef(null);
 
-  // Reliable viewport check function: active ONLY when user has scrolled past / crossed the top border of this card
-  const checkIfInViewport = () => {
-    const el = sectionRef.current;
-    if (!el) return false;
-    const rect = el.getBoundingClientRect();
-    // Loads ONLY after user scrolls past the top border (rect.top <= 100) and card is in view (rect.bottom > 200)
-    return rect.top <= 100 && rect.bottom > 200;
-  };
-
+  // Preload Spline 3D viewer early (1200px before viewport or once idle) so the robot is ready on scroll
   useEffect(() => {
-    const updateVisibility = () => {
-      const inView = checkIfInViewport();
-      setIsIdleInView(inView);
-    };
+    if (splineReady) return;
+    const node = sectionRef.current;
+    let cancelled = false;
 
-    const handleScroll = () => {
-      // Hide immediately as soon as active scrolling begins
-      setIsIdleInView(false);
-
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
+    const loadScript = () => {
+      if (cancelled) return;
+      if (window.customElements?.get("spline-viewer")) {
+        setSplineReady(true);
+        return;
       }
-
-      // Wait a few seconds (1.3s idle delay) after stopping scroll to show/load
-      scrollTimeoutRef.current = setTimeout(() => {
-        updateVisibility();
-      }, 1300);
+      let script = document.querySelector(`script[src="${SPLINE_SCRIPT_URL}"]`);
+      if (!script) {
+        script = document.createElement("script");
+        script.type = "module";
+        script.src = SPLINE_SCRIPT_URL;
+        document.head.appendChild(script);
+      }
+      if (window.customElements?.whenDefined) {
+        window.customElements.whenDefined("spline-viewer").then(() => {
+          if (!cancelled) setSplineReady(true);
+        });
+      }
+      script.addEventListener(
+        "load",
+        () => {
+          if (!cancelled) setSplineReady(true);
+        },
+        { once: true }
+      );
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
+    let observer = null;
+    if (node && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            loadScript();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "1200px 0px" }
+      );
+      observer.observe(node);
+    }
 
-    // Initial check on load: wait idle delay before showing if already in view
-    const initTimer = setTimeout(updateVisibility, 1300);
+    const idleTimer = setTimeout(loadScript, 700);
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-      clearTimeout(initTimer);
+      cancelled = true;
+      clearTimeout(idleTimer);
+      if (observer) observer.disconnect();
     };
+  }, [splineReady]);
+
+  // Show the robot immediately as soon as the section enters the viewport (no scroll-stop delay)
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsSplineInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsSplineInView(entry.isIntersecting);
+      },
+      { rootMargin: "150px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   // 100% Complete Watermark Elimination: MutationObserver + ShadowRoot style injection + Element deletion
   useEffect(() => {
+    if (!splineReady) return;
     let observer = null;
 
     const purgeWatermark = () => {
@@ -277,7 +315,7 @@ function Services2() {
       clearTimeout(timeout);
       if (observer) observer.disconnect();
     };
-  }, []);
+  }, [splineReady]);
 
   const features = [
     {
@@ -433,36 +471,46 @@ function Services2() {
               </h2>
             </Reveal>
 
-            {/* Spline 3D Scene in top right area: shows ONLY when stopped inside Our Services for a few seconds, hides while scrolling, controllable when visible */}
+            {/* Spline 3D Scene in top right area: appears immediately on scroll and blends seamlessly into #f2f6ff */}
             <div className="lg:col-span-5 xl:col-span-5 flex justify-center items-center">
               <div
-                className={`relative w-full h-[300px] sm:h-[350px] lg:h-[400px] rounded-3xl overflow-hidden flex items-center justify-center select-none ${isIdleInView ? "pointer-events-auto" : "pointer-events-none"
-                  }`}
+                className={`relative w-full h-[300px] sm:h-[350px] lg:h-[400px] flex items-center justify-center select-none ${
+                  isSplineInView ? "pointer-events-auto" : "pointer-events-none"
+                }`}
               >
-                {/* Subtle soft backdrop radial glow */}
+                {/* 3D Model wrapper with radial feather mask + multiply blend so light/white scene backgrounds dissolve into #f2f6ff */}
                 <div
-                  className={`absolute w-60 h-60 rounded-full bg-gradient-to-tr from-blue-400/20 via-indigo-300/20 to-sky-300/20 blur-2xl transition-all duration-1000 ease-out pointer-events-none ${isIdleInView ? "opacity-100 scale-100" : "opacity-0 scale-75"
-                    }`}
-                />
-
-                {/* 3D Model wrapper with responsive smooth fade in/out and user interaction controls */}
-                <div
-                  className={`w-full h-full flex items-center justify-center transition-all ${isIdleInView
-                      ? "opacity-100 scale-100 blur-0 translate-y-0 duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-grab active:cursor-grabbing"
-                      : "opacity-0 scale-90 blur-[6px] translate-y-3 duration-300 ease-in pointer-events-none"
-                    }`}
+                  className={`w-full h-full flex items-center justify-center transition-opacity duration-300 ease-out ${
+                    isSplineInView
+                      ? "opacity-100 cursor-grab active:cursor-grabbing"
+                      : "opacity-0 pointer-events-none"
+                  }`}
+                  style={{
+                    mixBlendMode: "multiply",
+                    maskImage: "radial-gradient(ellipse 78% 78% at 50% 50%, #000 56%, transparent 98%)",
+                    WebkitMaskImage: "radial-gradient(ellipse 78% 78% at 50% 50%, #000 56%, transparent 98%)",
+                  }}
                 >
                   <div className="w-[108%] h-[108%] flex items-center justify-center -translate-x-[2%] -translate-y-[2%]">
-                    <spline-viewer
-                      ref={splineRef}
-                      url="https://prod.spline.design/crgVw-ZWyyl7KZwf/scene.splinecode"
-                      style={{ width: "100%", height: "100%", outline: "none" }}
-                    ></spline-viewer>
+                    {splineReady && (
+                      <spline-viewer
+                        ref={splineRef}
+                        url="https://prod.spline.design/crgVw-ZWyyl7KZwf/scene.splinecode"
+                        background="transparent"
+                        style={{ width: "100%", height: "100%", outline: "none", background: "transparent" }}
+                      ></spline-viewer>
+                    )}
                   </div>
                 </div>
 
-                {/* Seamless Bottom-Right Watermark Mask matching card background #f2f6ff */}
-                <div className="absolute bottom-0 right-0 w-48 h-16 bg-[#f2f6ff] pointer-events-none z-30" />
+                {/* Soft feathered bottom-right watermark fade matching card background #f2f6ff */}
+                <div
+                  className="absolute bottom-0 right-0 w-48 h-16 pointer-events-none z-30"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at 85% 85%, #f2f6ff 45%, rgba(242, 246, 255, 0) 80%)",
+                  }}
+                />
               </div>
             </div>
           </div>

@@ -1,23 +1,39 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
+    let ticking = false;
 
-    const handleScroll = () => {
+    const update = () => {
       const currentScrollY = window.scrollY;
+      let nextVisible = visibleRef.current;
 
-      // Show when scrolling UP and past the initial hero section threshold (> 220px)
-      // Hide when at the top (< 160px) or when scrolling downwards
-      if (currentScrollY > 220 && currentScrollY < lastScrollY) {
-        setIsVisible(true);
-      } else if (currentScrollY <= 160 || currentScrollY > lastScrollY) {
-        setIsVisible(false);
+      if (currentScrollY <= 160) {
+        nextVisible = false;
+      } else if (currentScrollY > 220 && lastScrollY - currentScrollY > 4) {
+        nextVisible = true;
+      } else if (currentScrollY - lastScrollY > 4) {
+        nextVisible = false;
+      }
+
+      if (nextVisible !== visibleRef.current) {
+        visibleRef.current = nextVisible;
+        setIsVisible(nextVisible);
       }
 
       lastScrollY = currentScrollY;
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });

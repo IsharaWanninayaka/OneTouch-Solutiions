@@ -6,15 +6,19 @@ function Hero({ isLoaded = true }) {
   const navigate = useNavigate();
 
   const mobileScreens = [
-    { id: 1, title: "Transport Fleet App", img: "/images/mobile-slide-1.png" },
-    { id: 2, title: "UniFeast Food Delivery", img: "/images/mobile-slide-2.png" },
-    { id: 3, title: "UniFeast Menu App", img: "/images/mobile-slide-3.png" }
+    { id: 1, title: "Smart Harvester App", img: "/images/harverster%20app%202.png" },
+    { id: 2, title: "Class Management App", img: "/images/class%20app.png" },
+    { id: 3, title: "Harvester Telemetry App", img: "/images/haverster%20app%201.png" },
+    { id: 4, title: "Reuse.lk Marketplace App", img: "/images/Reuse.lk%20Marketplace%20App.png" },
+    { id: 5, title: "Smart Fence IoT App", img: "/images/smart%20fence%20app.png" },
+    { id: 6, title: "Transport Fleet App", img: "/images/transport%20app.png" }
   ];
 
   const laptopScreens = [
-    { id: 1, title: "UniFeast Web Platform", img: "/images/foodweb.png" },
-    { id: 2, title: "Hardware Logic Simulator", img: "/images/logic.png" },
-    { id: 3, title: "Enterprise Inventory ERP", img: "/images/inventry.png" }
+    { id: 1, title: "Enterprise Web Platform", img: "/images/site.png" },
+    { id: 2, title: "Hotel Booking Website", img: "/images/hotel%20site.png" },
+    { id: 3, title: "Electro Mart E-Commerce", img: "/images/electro%20mart%20web%20site.png" },
+    { id: 4, title: "Coffee Shop Web Platform", img: "/images/coffeeshop%20web.png" }
   ];
 
   const [activeMobileIndex, setActiveMobileIndex] = useState(0);
@@ -51,34 +55,34 @@ function Hero({ isLoaded = true }) {
 
             {/* Left Hero Content */}
             <div className="lg:col-span-7 text-left">
-              {/* Main Headline - Animated Entrance from Right to Left with Smooth Deceleration */}
+              {/* Main Headline - Crisp Decelerated Entrance */}
               <h1
-                className={`text-4xl sm:text-5xl md:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.12] mb-5 text-white max-w-2xl transition-all duration-[1800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`text-4xl sm:text-5xl md:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.12] mb-5 text-white max-w-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isLoaded
-                    ? "opacity-100 translate-x-0 filter-none"
-                    : "opacity-0 translate-x-28 blur-[4px]"
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 translate-x-10"
                 }`}
               >
                 Engineering High Performance <span className="gradient-text-animated">Digital Products</span> & Hardware Solutions
               </h1>
 
-              {/* Description - Animated Entrance from Right to Left with Smooth Deceleration */}
+              {/* Description - Crisp Decelerated Entrance */}
               <p
-                className={`max-w-xl text-base sm:text-lg text-slate-200/90 font-normal leading-relaxed mb-8 transition-all duration-[1800ms] delay-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`max-w-xl text-base sm:text-lg text-slate-200/90 font-normal leading-relaxed mb-8 transition-all duration-700 delay-[80ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isLoaded
-                    ? "opacity-100 translate-x-0 filter-none"
-                    : "opacity-0 translate-x-28 blur-[3px]"
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 translate-x-10"
                 }`}
               >
                 OneTouch Solutions builds custom web platforms, mobile applications, enterprise cloud systems, and smart IoT hardware integration tailored for ambitious businesses.
               </p>
 
-              {/* CTAs matching sample pill style - Animated Entrance from Right to Left */}
+              {/* CTAs matching sample pill style */}
               <div
-                className={`flex flex-wrap items-center gap-4 mb-10 transition-all duration-[1800ms] delay-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`flex flex-wrap items-center gap-4 mb-10 transition-all duration-700 delay-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isLoaded
                     ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-24"
+                    : "opacity-0 translate-x-8"
                 }`}
               >
                 <button
@@ -99,27 +103,27 @@ function Hero({ isLoaded = true }) {
 
               {/* Key Metrics Strip with Smooth Visible Count-Up Animation */}
               <div
-                className={`pt-6 border-t border-slate-800/70 grid grid-cols-3 gap-6 max-w-xl transition-all duration-[1800ms] delay-[650ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`pt-6 border-t border-slate-800/70 grid grid-cols-3 gap-6 max-w-xl transition-all duration-700 delay-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isLoaded
                     ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-20"
+                    : "opacity-0 translate-x-8"
                 }`}
               >
                 <div>
                   <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
-                    <CountUp end={50} suffix="+" duration={3600} trigger={isLoaded} />
+                    <CountUp end={50} suffix="+" duration={1500} trigger={isLoaded} />
                   </div>
                   <div className="text-xs sm:text-sm text-slate-400 font-normal mt-1">Projects Delivered</div>
                 </div>
                 <div>
                   <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
-                    <CountUp end={99.9} decimals={1} suffix="%" duration={3800} trigger={isLoaded} />
+                    <CountUp end={99.9} decimals={1} suffix="%" duration={1700} trigger={isLoaded} />
                   </div>
                   <div className="text-xs sm:text-sm text-slate-400 font-normal mt-1">Uptime & Reliability</div>
                 </div>
                 <div>
                   <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
-                    <CountUp end={100} suffix="%" duration={4000} trigger={isLoaded} />
+                    <CountUp end={100} suffix="%" duration={1900} trigger={isLoaded} />
                   </div>
                   <div className="text-xs sm:text-sm text-slate-400 font-normal mt-1">Custom Architecture</div>
                 </div>
@@ -128,8 +132,8 @@ function Hero({ isLoaded = true }) {
 
             {/* Right Live Device Showcase (Laptop + Mobile Phone) - Positioned smoothly closer to the text */}
             <div
-              className={`lg:col-span-5 relative flex justify-center lg:justify-center lg:-translate-x-6 xl:-translate-x-10 lg:-translate-y-6 xl:-translate-y-8 select-none cursor-default transition-all duration-1000 delay-300 ease-out ${
-                isLoaded ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-95"
+              className={`lg:col-span-5 relative flex justify-center lg:justify-center lg:-translate-x-6 xl:-translate-x-10 lg:-translate-y-6 xl:-translate-y-8 select-none cursor-default transition-all duration-700 delay-150 ease-out ${
+                isLoaded ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-95"
               }`}
             >
               <div className="relative w-full max-w-lg select-none" onContextMenu={(e) => e.preventDefault()}>
@@ -163,6 +167,8 @@ function Hero({ isLoaded = true }) {
                         <img
                           src={screen.img}
                           alt={screen.title}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          decoding="async"
                           draggable="false"
                           onContextMenu={(e) => e.preventDefault()}
                           className="w-full h-full object-cover object-top select-none pointer-events-none"
@@ -197,6 +203,8 @@ function Hero({ isLoaded = true }) {
                         <img
                           src={screen.img}
                           alt={screen.title}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          decoding="async"
                           draggable="false"
                           onContextMenu={(e) => e.preventDefault()}
                           className="w-full h-full object-cover object-top select-none pointer-events-none"
@@ -216,7 +224,7 @@ function Hero({ isLoaded = true }) {
                       key={idx}
                       onClick={() => {
                         setActiveMobileIndex(idx);
-                        setActiveLaptopIndex(idx);
+                        setActiveLaptopIndex(idx % laptopScreens.length);
                       }}
                       className={`h-1.5 rounded-full transition-all duration-300 ${activeMobileIndex === idx ? "w-6 bg-blue-500" : "w-1.5 bg-slate-700 hover:bg-slate-500"
                         }`}
@@ -232,7 +240,7 @@ function Hero({ isLoaded = true }) {
         </div>
 
         {/* Bottom Right Organic Concave Transition with Blue 'Scroll >' Notice */}
-        <div className="absolute bottom-0 right-0 z-20 pointer-events-auto">
+        <div className="absolute -bottom-[1px] -right-[1px] z-20 pointer-events-auto">
           <div
             onClick={() => {
               const nextSection = document.getElementById("services") || document.getElementById("about");
@@ -242,32 +250,34 @@ function Hero({ isLoaded = true }) {
                 window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" });
               }
             }}
-            className="relative bg-white transition-colors duration-200 w-36 sm:w-44 md:w-52 h-8 sm:h-11 md:h-12 rounded-tl-[24px] md:rounded-tl-[32px] flex items-center justify-center cursor-pointer group select-none"
+            className="relative bg-white transition-colors duration-200 w-36 sm:w-44 md:w-52 h-10 sm:h-11 md:h-12 rounded-tl-[20px] md:rounded-tl-[24px] flex items-center justify-center cursor-pointer group select-none"
             title="Scroll down"
           >
-            {/* Left Concave Inverted Corner (Along bottom edge) */}
+            {/* Left Concave Inverted Corner (Along bottom edge, 1px overlap prevents seam line) */}
             <svg
-              className="absolute bottom-0 -left-[28px] w-[28px] h-[28px] pointer-events-none"
-              viewBox="0 0 28 28"
+              className="absolute bottom-0 -left-[20px] w-[21px] h-[21px] pointer-events-none block"
+              viewBox="0 0 21 21"
               fill="none"
+              aria-hidden="true"
             >
-              <path d="M 28,0 C 28,12.5 15.5,28 0,28 L 28,28 Z" fill="#ffffff" />
+              <path d="M 21,0 L 20,0 A 20,20 0 0 1 0,20 L 0,21 L 21,21 Z" fill="#ffffff" />
             </svg>
 
-            {/* Top Concave Inverted Corner (Along right edge) */}
+            {/* Top Concave Inverted Corner (Along right edge, 1px overlap prevents seam line) */}
             <svg
-              className="absolute -top-[28px] right-0 w-[28px] h-[28px] pointer-events-none"
-              viewBox="0 0 28 28"
+              className="absolute -top-[20px] right-0 w-[21px] h-[21px] pointer-events-none block"
+              viewBox="0 0 21 21"
               fill="none"
+              aria-hidden="true"
             >
-              <path d="M 0,28 C 12.5,28 28,15.5 28,0 L 28,28 Z" fill="#ffffff" />
+              <path d="M 21,0 L 20,0 A 20,20 0 0 1 0,20 L 0,21 L 21,21 Z" fill="#ffffff" />
             </svg>
 
             {/* Blue Color User Notice: Scroll > */}
             <div className="flex items-center gap-1.5 text-blue-600 font-semibold text-xs sm:text-sm tracking-wide group-hover:text-blue-700 transition-colors">
 
               <span className="font-semibold">Scroll more</span>
-              <i className="fas fa-chevron-down text-[10px] sm:text-xs transition-transform duration-300 group-hover:translate-x-1 text-blue-600"></i>
+              <i className="fas fa-chevron-down text-[10px] sm:text-xs transition-transform duration-300 group-hover:translate-y-0.5 text-blue-600"></i>
             </div>
           </div>
         </div>
