@@ -349,3 +349,80 @@ spline-viewer [class*="watermark"] {
   width: 0 !important;
   height: 0 !important;
 }
+
+/* Shared OneTouch Pill Form Controls (used across GetQuote & StartProject) */
+.ot-field-group {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.ot-field-label {
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  background: #ffffff;
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  pointer-events: none;
+  transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+}
+
+.ot-field-group:focus-within .ot-field-label {
+  color: #2563eb;
+}
+
+.ot-pill-input {
+  width: 100%;
+  padding: 0.85rem 1.35rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.925rem;
+  outline: none;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ot-pill-input::placeholder,
+.ot-pill-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.ot-pill-input:focus,
+.ot-pill-textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
+  background: #ffffff;
+}
+
+.ot-pill-textarea {
+  width: 100%;
+  padding: 0.9rem 1.35rem;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.925rem;
+  outline: none;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ot-pill-input.has-error,
+.ot-pill-textarea.has-error {
+  border-color: #ef4444;
+}
+
+.ot-pill-input.has-error:focus,
+.ot-pill-textarea.has-error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.ot-field-group.has-error .ot-field-label {
+  color: #ef4444 !important;
+}

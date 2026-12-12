@@ -12,6 +12,10 @@ import Footer from './components/Footer'
 import CookieConsent from './pages/CookieConsentBanner'
 import ScrollToTop from './components/ScrollToTop'
 import SEO from './components/SEO'
+import SnowEffect from './components/SnowEffect'
+
+// Seasonal Snowfall Toggle: set to `false` to disable snow effect across the entire site
+const ENABLE_SNOW = true;
 
 // Code-split secondary routes to keep initial bundle lean and fast
 const GetQuote = lazy(() => import('./pages/GetQuote'))
@@ -73,17 +77,13 @@ function ScrollManager() {
 }
 
 function AppLayout({ isLoading }) {
-  const location = useLocation()
-  const isGetQuotePage = location.pathname === '/get-quote'
-
   return (
     <div className="App bg-slate-950 min-h-screen font-sans text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
       <ScrollManager />
 
       {/* Main Content Layout */}
       <div className="relative z-10 bg-white">
-        {/* Hide header on /get-quote */}
-        {!isGetQuotePage && <Header />}
+        <Header />
         <Suspense fallback={<RouteFallback />}>
 
           <Routes>
@@ -219,8 +219,7 @@ function AppLayout({ isLoading }) {
           </Routes>
 
         </Suspense>
-        {/* Hide footer on /get-quote */}
-        {!isGetQuotePage && <Footer />}
+        <Footer />
         <CookieConsent />
       </div>
 
@@ -250,6 +249,7 @@ function App() {
   return (
     <Router>
       {isLoading && <Loading duration={1400} onComplete={handleLoadingComplete} />}
+      <SnowEffect enabled={ENABLE_SNOW} />
       <AppLayout isLoading={isLoading} />
     </Router>
   )

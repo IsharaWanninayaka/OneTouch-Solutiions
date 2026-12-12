@@ -1,49 +1,90 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
+import { PageHero, BlueNotchCard } from "../components/PageShell";
 
 function CookiePolicy() {
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-slate-950 text-white relative tech-grid-pattern overflow-hidden">
-      <div className="container px-4 mx-auto md:px-8 relative z-10">
-        <div className="max-w-4xl p-8 md:p-12 mx-auto bg-slate-900/90 border border-slate-800 backdrop-blur-xl rounded-3xl shadow-2xl">
-          {/* Header */}
-          <div className="mb-12 text-center">
-            <h1 className="mb-4 text-3xl md:text-5xl font-extrabold tracking-tight">
-              Cookie Policy
-            </h1>
-            <p className="text-slate-400 text-sm">Last updated: September 2026</p>
-          </div>
+    <div className="bg-white text-slate-900">
+      <PageHero
+        breadcrumb="Cookie Policy"
+        title="Cookie "
+        highlight="Policy"
+        subtitle="Last updated: September 2026 — How OneTouch Solutions uses essential telemetry and preference cookies."
+        scrollTarget="#page-content"
+        scrollLabel="Read policy"
+      />
 
-          <div className="space-y-10 text-slate-300 text-sm leading-relaxed">
-            <section>
-              <h2 className="mb-3 text-xl font-bold text-white">1. What Are Cookies?</h2>
-              <p>
-                Cookies are small telemetry text files saved on your device when visiting OneTouch Solutions. They enable secure session persistence, performance analytics, and preference retention.
-              </p>
-            </section>
+      <div id="page-content" className="bg-white py-12 md:py-16">
+        <div className="container px-4 mx-auto sm:px-6 lg:px-8 max-w-4xl space-y-8">
+          <BlueNotchCard notchLabel="Cookie Policy">
+            <div className="space-y-9 text-slate-600 text-sm sm:text-[15px] leading-relaxed">
+              <section>
+                <h2 className="mb-3 text-xl font-bold text-slate-900">1. What Are Cookies?</h2>
+                <p>
+                  Cookies are small telemetry text files saved on your device when visiting OneTouch Solutions. They enable secure session persistence, performance analytics, and preference retention.
+                </p>
+              </section>
 
-            <section>
-              <h2 className="mb-3 text-xl font-bold text-white">2. Categorization of Cookies Used</h2>
-              <div className="space-y-4">
-                <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800">
-                  <h3 className="text-base font-semibold text-blue-400 mb-1">Essential Telemetry Cookies</h3>
-                  <p className="text-slate-300 text-xs">Required for basic site navigation, form security tokens, and consent tracking.</p>
+              <section>
+                <h2 className="mb-3 text-xl font-bold text-slate-900">2. Categorization of Cookies Used</h2>
+                <div className="space-y-4">
+                  <div className="p-5 rounded-2xl bg-[#f2f6ff] border border-blue-100">
+                    <h3 className="text-base font-bold text-blue-700 mb-1">
+                      Essential Telemetry Cookies
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm">
+                      Required for basic site navigation, form security tokens, and consent tracking.
+                    </p>
+                  </div>
+                  <div className="p-5 rounded-2xl bg-[#f2f6ff] border border-blue-100">
+                    <h3 className="text-base font-bold text-blue-700 mb-1">
+                      Analytics &amp; Performance
+                    </h3>
+                    <p className="text-slate-600 text-xs sm:text-sm">
+                      Measures page load metrics, session durations, and interface optimization opportunities.
+                    </p>
+                  </div>
                 </div>
-                <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800">
-                  <h3 className="text-base font-semibold text-blue-400 mb-1">Analytics & Performance</h3>
-                  <p className="text-slate-300 text-xs">Measures page load metrics, session durations, and interface optimization opportunities.</p>
-                </div>
-              </div>
-            </section>
+              </section>
 
-            <section>
-              <h2 className="mb-3 text-xl font-bold text-white">3. Direct Contact</h2>
-              <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-1">
-                <p><strong>Email:</strong> privacy@onetouchsolutions.lk</p>
-                <p><strong>Hotline:</strong> +94 71 469 8430</p>
-                <p><strong>Address:</strong> No 27, Halgasthota, Katunayaka, Sri Lanka</p>
+              <section>
+                <h2 className="mb-3 text-xl font-bold text-slate-900">3. Direct Contact</h2>
+                <div className="p-6 rounded-2xl bg-[#f2f6ff] border border-blue-100 space-y-1.5 text-slate-700">
+                  <p><strong className="text-slate-900">Email:</strong> privacy@onetouchsolutions.lk</p>
+                  <p><strong className="text-slate-900">Hotline:</strong> +94 71 469 8430</p>
+                  <p><strong className="text-slate-900">Address:</strong> No 27, Halgasthota, Katunayaka, Sri Lanka</p>
+                </div>
+              </section>
+
+              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/privacy-policy")}
+                    className="px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  >
+                    Privacy Policy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate("/terms-of-service")}
+                    className="px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  >
+                    Terms of Service
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate("/")}
+                  className="px-5 py-2 rounded-full text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 transition-colors"
+                >
+                  Back to Home
+                </button>
               </div>
-            </section>
-          </div>
+            </div>
+          </BlueNotchCard>
         </div>
       </div>
     </div>

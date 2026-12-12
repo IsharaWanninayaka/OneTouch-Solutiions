@@ -67,8 +67,8 @@ function Portfolio() {
         { key: 'iot', label: 'IoT Solutions' }
     ];
 
-    const filteredProjects = activeFilter === 'all' 
-        ? projects 
+    const filteredProjects = activeFilter === 'all'
+        ? projects
         : projects.filter(project => project.category === activeFilter);
 
     return (
@@ -93,11 +93,10 @@ function Portfolio() {
                             <button
                                 key={filter.key}
                                 onClick={() => setActiveFilter(filter.key)}
-                                className={`px-6 py-3 rounded-lg font-medium transition duration-300 ${
-                                    activeFilter === filter.key
+                                className={`px-6 py-3 rounded-lg font-medium transition duration-300 ${activeFilter === filter.key
                                         ? 'bg-indigo-600 text-white'
                                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                }`}
+                                    }`}
                             >
                                 {filter.label}
                             </button>
@@ -109,8 +108,8 @@ function Portfolio() {
                         {filteredProjects.map(project => (
                             <div key={project.id} className="overflow-hidden transition duration-300 bg-white shadow-lg rounded-xl hover:shadow-xl">
                                 <div className="h-48 overflow-hidden">
-                                    <img 
-                                        src={project.image} 
+                                    <img
+                                        src={project.image}
                                         alt={project.title}
                                         className="object-cover w-full h-full transition duration-500 hover:scale-105"
                                     />
@@ -121,7 +120,7 @@ function Portfolio() {
                                     </span>
                                     <h3 className="mt-3 mb-2 text-xl font-bold text-gray-800">{project.title}</h3>
                                     <p className="mb-4 text-gray-600">{project.description}</p>
-                                    
+
                                     <div className="flex flex-wrap gap-2 mb-4">
                                         {project.technologies.map((tech, index) => (
                                             <span key={index} className="px-2 py-1 text-xs text-gray-700 bg-gray-100 rounded">
@@ -129,7 +128,7 @@ function Portfolio() {
                                             </span>
                                         ))}
                                     </div>
-                                    
+
                                     <button className="w-full px-4 py-2 font-medium text-white transition duration-300 bg-indigo-600 rounded-lg hover:bg-indigo-700">
                                         View Case Study
                                     </button>

@@ -274,7 +274,11 @@ function Header() {
             <button
               type="button"
               onClick={() => navigate("/get-quote")}
-              className="px-4 py-1.5 text-xs md:text-sm font-semibold text-white bg-blue-600/20 hover:bg-blue-600 border border-blue-500 hover:border-blue-400 rounded-full shadow-md shadow-blue-500/20 transition-colors duration-200"
+              className={`px-4 py-1.5 text-xs md:text-sm font-semibold text-white border rounded-full shadow-md shadow-blue-500/20 transition-colors duration-200 ${
+                location.pathname === "/get-quote"
+                  ? "bg-blue-600 border-blue-400"
+                  : "bg-blue-600/20 hover:bg-blue-600 border-blue-500 hover:border-blue-400"
+              }`}
             >
               Get a Quote
             </button>
@@ -386,7 +390,11 @@ function Header() {
             <button
               type="button"
               onClick={() => navigate("/get-quote")}
-              className="px-5 py-2 text-xs md:text-sm font-semibold text-slate-900 bg-white hover:bg-blue-600 hover:text-white border-2 border-blue-500 hover:border-blue-600 rounded-full shadow-sm transition-all duration-200 active:scale-95"
+              className={`px-5 py-2 text-xs md:text-sm font-semibold border-2 rounded-full shadow-sm transition-all duration-200 active:scale-95 ${
+                location.pathname === "/get-quote"
+                  ? "bg-blue-600 text-white border-blue-600"
+                  : "text-slate-900 bg-white hover:bg-blue-600 hover:text-white border-blue-500 hover:border-blue-600"
+              }`}
             >
               Get a Quote
             </button>

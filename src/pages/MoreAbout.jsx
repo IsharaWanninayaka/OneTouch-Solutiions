@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { PageHero, NotchedPanel, BlueNotchCard } from "../components/PageShell";
 
 function LearnMoreAboutUs() {
   const navigate = useNavigate();
@@ -56,155 +57,182 @@ function LearnMoreAboutUs() {
   ];
 
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-slate-950 text-white relative tech-grid-pattern overflow-hidden">
-      
-      {/* Hero Header */}
-      <section className="pb-16 text-center">
-        <div className="container px-4 mx-auto md:px-8">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            <i className="fas fa-building mr-2"></i> About OneTouch Solutions
+    <div className="bg-white text-slate-900">
+      <PageHero
+        breadcrumb="About Us"
+        title="Engineering the Next Generation of "
+        highlight="Digital Products"
+        subtitle="We are a technology development firm engineering web platforms, mobile applications, custom cloud architectures, and embedded IoT hardware systems."
+        scrollTarget="#page-content"
+        scrollLabel="Our story"
+      >
+        <div className="pt-6 border-t border-slate-800/70 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
+          <div>
+            <div className="text-2xl sm:text-3xl font-semibold text-white">3+</div>
+            <div className="text-xs sm:text-sm text-slate-400 mt-1">Years Experience</div>
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-            Engineering the Next Generation of <span className="gradient-text">Digital Products</span>
-          </h1>
-          <p className="max-w-3xl mx-auto text-slate-300 text-lg md:text-xl leading-relaxed">
-            We are a technology development firm engineering web platforms, mobile applications, custom cloud architectures, and embedded IoT hardware systems.
-          </p>
+          <div>
+            <div className="text-2xl sm:text-3xl font-semibold text-white">50+</div>
+            <div className="text-xs sm:text-sm text-slate-400 mt-1">Projects Delivered</div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-semibold text-white">98%</div>
+            <div className="text-xs sm:text-sm text-slate-400 mt-1">Client Satisfaction</div>
+          </div>
+          <div>
+            <div className="text-2xl sm:text-3xl font-semibold text-white">15+</div>
+            <div className="text-xs sm:text-sm text-slate-400 mt-1">Tech Team</div>
+          </div>
         </div>
-      </section>
+      </PageHero>
 
-      {/* Our Story */}
-      <section className="py-16 bg-slate-900/60 border-y border-slate-800">
-        <div className="container px-4 mx-auto md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <div className="lg:col-span-6 space-y-6">
-              <h2 className="text-3xl font-bold text-white">Our Engineering Journey</h2>
-              <p className="text-slate-300 text-base leading-relaxed">
-                Founded with a mission to bridge complex software logic with physical hardware, OneTouch Solutions has grown from a specialized development studio into a full-spectrum digital solution partner.
-              </p>
-              <p className="text-slate-300 text-base leading-relaxed">
-                We combine modern web stacks (React, Next.js, Node.js) with mobile solutions (Flutter) and microcontroller electronics (Embedded C++, MQTT telemetry) to deliver end-to-end reliability.
-              </p>
+      <div id="page-content" className="bg-white py-10 md:py-14 space-y-14 md:space-y-20">
+        {/* Our Engineering Journey inside signature #f2f6ff notched card */}
+        <section className="px-3 sm:px-4">
+          <div className="max-w-7xl mx-auto">
+            <NotchedPanel tabLabel="Our Story" showBottomNotch>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div className="lg:col-span-6 space-y-6">
+                  <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                    Our Engineering <span className="gradient-text font-black">Journey</span>
+                  </h2>
+                  <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
+                    Founded with a mission to bridge complex software logic with physical hardware, OneTouch Solutions has grown from a specialized development studio into a full-spectrum digital solution partner.
+                  </p>
+                  <p className="text-slate-600 text-base leading-relaxed">
+                    We combine modern web stacks (React, Next.js, Node.js) with mobile solutions (Flutter) and microcontroller electronics (Embedded C++, MQTT telemetry) to deliver end-to-end reliability.
+                  </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
-                <div>
-                  <div className="text-2xl font-extrabold text-blue-400">3+</div>
-                  <div className="text-xs text-slate-400">Years Experience</div>
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => navigate("/our-work")}
+                      className="bg-blue-600 text-white hover:bg-blue-700 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 shadow-sm hover:shadow active:scale-95"
+                    >
+                      <span>Explore Portfolio</span>
+                      <i className="fas fa-arrow-right text-[11px]" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate("/start-project")}
+                      className="bg-white border border-blue-600/40 text-slate-900 hover:bg-blue-50 hover:border-blue-600 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm"
+                    >
+                      Start a Project
+                    </button>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-2xl font-extrabold text-white">50+</div>
-                  <div className="text-xs text-slate-400">Projects Delivered</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-extrabold text-emerald-400">98%</div>
-                  <div className="text-xs text-slate-400">Client Satisfaction</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-extrabold text-indigo-400">15+</div>
-                  <div className="text-xs text-slate-400">Tech Team</div>
-                </div>
-              </div>
-            </div>
 
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md">
-                <div className="rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-950">
-                  <img
-                    src="/images/iot.png"
-                    alt="IoT Systems"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-80 object-cover"
-                  />
-                  <div className="p-6 bg-slate-900">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                      Software + Hardware Integration
-                    </span>
-                    <p className="text-sm font-bold text-white mt-1">
-                      Real-time device monitoring & enterprise telemetry
-                    </p>
+                <div className="lg:col-span-6 flex justify-center">
+                  <div className="relative w-full max-w-md rounded-[28px] overflow-hidden shadow-xl border border-blue-100 bg-white">
+                    <img
+                      src="/images/iot.png"
+                      alt="IoT Systems"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-72 sm:h-80 object-cover"
+                    />
+                    <div className="p-6 bg-white border-t border-slate-100">
+                      <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                        Software + Hardware Integration
+                      </span>
+                      <p className="text-sm font-bold text-slate-900 mt-1">
+                        Real-time device monitoring &amp; enterprise telemetry
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-
+            </NotchedPanel>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Core Values */}
-      <section className="py-20">
-        <div className="container px-4 mx-auto md:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-white mb-3">Our Core Principles</h2>
-            <p className="text-slate-400 text-sm">Guided by engineering rigor and long-term client commitment.</p>
+        {/* Core Values on crisp white matching Services cards */}
+        <section className="container px-4 mx-auto sm:px-6 lg:px-8 max-w-7xl">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+              Our Core <span className="gradient-text font-black">Principles</span>
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">
+              Guided by engineering rigor and long-term client commitment.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center mb-4 text-xl">
-                  <i className={v.icon}></i>
+              <div key={idx} className="gradient-border-card p-6 rounded-[24px]">
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-200/80 flex items-center justify-center mb-4 text-xl">
+                  <i className={v.icon} />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2">{v.title}</h3>
-                <p className="text-slate-400 text-xs leading-relaxed">{v.description}</p>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">{v.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{v.description}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Milestones */}
-      <section className="py-20 bg-slate-900/60 border-y border-slate-800">
-        <div className="container px-4 mx-auto md:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-white mb-3">Milestones & History</h2>
-            <p className="text-slate-400 text-sm">Key progress highlights across our development timeline.</p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-6">
-            {milestones.map((m, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-start gap-6">
-                <span className="px-3 py-1.5 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 text-sm font-black">
-                  {m.year}
-                </span>
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-1">{m.event}</h3>
-                  <p className="text-slate-400 text-xs leading-relaxed">{m.description}</p>
-                </div>
+        {/* Milestones inside #f2f6ff notched card */}
+        <section className="px-3 sm:px-4">
+          <div className="max-w-7xl mx-auto">
+            <NotchedPanel tabLabel="Timeline">
+              <div className="text-center max-w-2xl mx-auto mb-10">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                  Milestones &amp; <span className="gradient-text font-black">History</span>
+                </h2>
+                <p className="text-slate-600 text-sm sm:text-base">
+                  Key progress highlights across our development timeline.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Bottom CTA */}
-      <section className="pt-10 text-center">
-        <div className="container px-4 mx-auto">
-          <div className="p-10 md:p-14 rounded-3xl bg-gradient-to-r from-blue-900/60 to-indigo-900/60 border border-blue-500/30 shadow-2xl max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-4">Ready to Partner with OneTouch Solutions?</h2>
-            <p className="text-slate-300 text-base mb-8 max-w-xl mx-auto">
-              Discuss your software or hardware requirements with our technical team today.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button
-                onClick={() => navigate("/start-project")}
-                className="px-8 py-3.5 text-sm font-bold text-white bg-blue-600 rounded-xl hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-all"
-              >
-                Start a Project
-              </button>
-              <button
-                onClick={() => navigate("/get-quote")}
-                className="px-8 py-3.5 text-sm font-bold text-slate-200 bg-slate-900 border border-slate-700 rounded-xl hover:bg-slate-800 transition-all"
-              >
-                Get a Custom Quote
-              </button>
+              <div className="max-w-3xl mx-auto space-y-4">
+                {milestones.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 sm:p-6 rounded-2xl bg-white border border-blue-100/80 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 hover:border-blue-300 transition-colors"
+                  >
+                    <span className="self-start sm:self-auto px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-bold tracking-wider shadow-sm shrink-0">
+                      {m.year}
+                    </span>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">{m.event}</h3>
+                      <p className="text-slate-600 text-sm leading-relaxed">{m.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </NotchedPanel>
+          </div>
+        </section>
+
+        {/* Bottom CTA inside signature blue-bordered notch card */}
+        <section className="container px-4 mx-auto sm:px-6 lg:px-8 max-w-5xl pb-4">
+          <BlueNotchCard notchLabel="Work With Us">
+            <div className="text-center max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+                Ready to Partner with <span className="gradient-text font-black">OneTouch Solutions</span>?
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base mb-8">
+                Discuss your software or hardware requirements with our technical team today.
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => navigate("/start-project")}
+                  className="px-8 py-3.5 text-sm font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-500 shadow-lg shadow-blue-600/25 transition-all active:scale-95"
+                >
+                  Start a Project
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/get-quote")}
+                  className="px-8 py-3.5 text-sm font-semibold text-slate-900 bg-white border-2 border-blue-500 rounded-full hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all active:scale-95"
+                >
+                  Get a Custom Quote
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
+          </BlueNotchCard>
+        </section>
+      </div>
     </div>
   );
 }

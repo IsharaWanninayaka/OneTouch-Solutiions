@@ -161,11 +161,14 @@ function Services2() {
   const navigate = useNavigate();
   const [page, setPage] = useState(0);
   const [isSplineInView, setIsSplineInView] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
   const [splineReady, setSplineReady] = useState(() =>
     typeof window !== "undefined" && Boolean(window.customElements?.get("spline-viewer"))
   );
   const splineRef = useRef(null);
   const sectionRef = useRef(null);
+  const isScrollingRef = useRef(false);
+  const scrollIdleTimerRef = useRef(null);
 
   // Preload Spline 3D viewer early (1200px before viewport or once idle) so the robot is ready on scroll
   useEffect(() => {
@@ -222,6 +225,29 @@ function Services2() {
       if (observer) observer.disconnect();
     };
   }, [splineReady]);
+
+  // Prevent cursor-over-canvas jitter during active scroll without hiding the robot
+  useEffect(() => {
+    const onScroll = () => {
+      if (!isScrollingRef.current) {
+        isScrollingRef.current = true;
+        setIsScrolling(true);
+      }
+      if (scrollIdleTimerRef.current) {
+        clearTimeout(scrollIdleTimerRef.current);
+      }
+      scrollIdleTimerRef.current = setTimeout(() => {
+        isScrollingRef.current = false;
+        setIsScrolling(false);
+      }, 160);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
+    };
+  }, []);
 
   // Show the robot immediately as soon as the section enters the viewport (no scroll-stop delay)
   useEffect(() => {
@@ -471,18 +497,21 @@ function Services2() {
               </h2>
             </Reveal>
 
-            {/* Spline 3D Scene in top right area: appears immediately on scroll and blends seamlessly into #f2f6ff */}
+            {/* Spline 3D Scene in top right area: steady during scroll, interactive when settled */}
             <div className="lg:col-span-5 xl:col-span-5 flex justify-center items-center">
               <div
+                onWheelCapture={(e) => e.stopPropagation()}
                 className={`relative w-full h-[300px] sm:h-[350px] lg:h-[400px] flex items-center justify-center select-none ${
-                  isSplineInView ? "pointer-events-auto" : "pointer-events-none"
+                  isSplineInView && !isScrolling ? "pointer-events-auto" : "pointer-events-none"
                 }`}
               >
                 {/* 3D Model wrapper with radial feather mask + multiply blend so light/white scene backgrounds dissolve into #f2f6ff */}
                 <div
                   className={`w-full h-full flex items-center justify-center transition-opacity duration-300 ease-out ${
                     isSplineInView
-                      ? "opacity-100 cursor-grab active:cursor-grabbing"
+                      ? isScrolling
+                        ? "opacity-100 pointer-events-none"
+                        : "opacity-100 cursor-grab active:cursor-grabbing"
                       : "opacity-0 pointer-events-none"
                   }`}
                   style={{
@@ -496,8 +525,15 @@ function Services2() {
                       <spline-viewer
                         ref={splineRef}
                         url="https://prod.spline.design/crgVw-ZWyyl7KZwf/scene.splinecode"
+                        events-target="local"
                         background="transparent"
-                        style={{ width: "100%", height: "100%", outline: "none", background: "transparent" }}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          outline: "none",
+                          background: "transparent",
+                          pointerEvents: isScrolling ? "none" : "auto",
+                        }}
                       ></spline-viewer>
                     )}
                   </div>

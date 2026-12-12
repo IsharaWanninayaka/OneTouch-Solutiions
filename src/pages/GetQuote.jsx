@@ -1,12 +1,11 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import emailjs from "@emailjs/browser";
 import { RobotHead } from "robot-heads";
 import PopupAlert from "../components/Alert";
 import ErrorPopup from "../components/ErrorPopup";
+import { PageHero, BlueNotchCard } from "../components/PageShell";
 
 function GetQuote() {
-  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -285,142 +284,30 @@ function GetQuote() {
   ];
 
   return (
-    <div className="min-h-screen pt-14 sm:pt-16 md:pt-20 pb-20 sm:pb-24 bg-gradient-to-b from-slate-50 via-white to-blue-50/20 text-slate-900 relative overflow-hidden select-none">
-      {/* Floating Home Back Button (Only Arrow with 5s Periodic Nudge Reminder) */}
-      <button
-        type="button"
-        onClick={() => navigate("/")}
-        aria-label="Back to Home"
-        className="ot-back-btn fixed top-5 left-5 sm:top-7 sm:left-7 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white backdrop-blur-xl border border-slate-200/90 shadow-[0_8px_24px_-4px_rgba(37,99,235,0.12)] hover:shadow-lg hover:border-blue-400 text-slate-700 hover:text-blue-600 flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group cursor-pointer"
-      >
-        {/* Subtle periodic ripple ring that fires with the 5s nudge */}
-        <span className="ot-back-ripple absolute inset-0 rounded-full border border-blue-500/40 pointer-events-none" />
-        <i className="ot-back-icon fas fa-arrow-left text-sm sm:text-base group-hover:-translate-x-1 transition-transform duration-300 ease-out"></i>
-      </button>
-
-      {/* Background Ambient Glows with Organic Float Animations */}
-      <div className="ot-ambient-top absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-blue-100/50 via-blue-50/20 to-transparent blur-3xl pointer-events-none -z-0" />
-      <div className="ot-ambient-left absolute top-96 -left-32 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl pointer-events-none -z-0" />
-      <div className="ot-ambient-right absolute bottom-20 -right-32 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl pointer-events-none -z-0" />
-
-      <div className="container px-4 mx-auto md:px-8 relative z-10 max-w-5xl">
-        {/* Header Section with Smooth Reveal */}
-        <div className="ot-quote-header relative max-w-4xl mx-auto mb-10 sm:mb-12">
-          {/* Mobile Mascot (Centered above title on small screens) */}
-          <div className="md:hidden flex justify-center mb-2 filter drop-shadow-[0_8px_20px_rgba(37,99,235,0.18)] cursor-pointer select-none">
-            <RobotHead
-              shape="rectangle"
-              state="happy"
-              size={75}
-            />
+    <div className="bg-white text-slate-900 select-none">
+      <PageHero
+        breadcrumb="Get a Quote"
+        title="Request a Detailed "
+        highlight="Project Quote"
+        subtitle="Share your project parameters and our engineering leads will evaluate technical requirements and deliver a line-item estimate within 24 hours."
+        scrollTarget="#page-content"
+        scrollLabel="Start quote"
+        rightSlot={
+          <div className="flex items-center justify-center filter drop-shadow-[0_14px_30px_rgba(37,99,235,0.28)] hover:scale-105 transition-transform duration-300">
+            <RobotHead shape="rectangle" state="happy" size={140} />
           </div>
+        }
+      />
 
-          <div className="max-w-2xl mx-auto text-center px-2">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3 text-slate-900 leading-tight">
-              Request a Detailed{" "}
-              <span className="gradient-text font-black">Project Quote</span>
-            </h1>
-            <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
-              Share your project parameters and our engineering leads will evaluate
-              technical requirements and deliver a line-item estimate within 24 hours.
-            </p>
-          </div>
+      <section id="page-content" className="relative py-12 md:py-16 bg-white overflow-hidden">
+        {/* Layered Ambient Mesh Depth matching Contact section */}
+        <div className="ot-ambient-top absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[380px] bg-gradient-to-tr from-blue-100/40 via-indigo-50/25 to-transparent rounded-full blur-3xl pointer-events-none -z-0" />
+        <div className="ot-ambient-left absolute top-72 -left-24 w-72 h-72 bg-blue-100/35 rounded-full blur-3xl pointer-events-none -z-0" />
+        <div className="ot-ambient-right absolute bottom-16 -right-24 w-72 h-72 bg-indigo-100/30 rounded-full blur-3xl pointer-events-none -z-0" />
 
-          {/* Mascot in the Red-Marked Area on the right */}
-          <div className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 items-center justify-center filter drop-shadow-[0_12px_28px_rgba(37,99,235,0.22)] cursor-pointer select-none hover:scale-105 transition-transform duration-300">
-            <RobotHead
-              shape="rectangle"
-              state="happy"
-              size={135}
-            />
-          </div>
-        </div>
-
-        {/* Signature OneTouch Curved Card Container with Card Entrance Animation */}
-        <div className="ot-quote-card-container relative max-w-4xl mx-auto mb-10">
-          {/* Main Card with Seamless Curved SVG Border & Notch Mask */}
-          <div
-            className="relative z-10 w-full"
-            style={{
-              filter:
-                "drop-shadow(0 20px 45px rgba(37, 99, 235, 0.10)) drop-shadow(0 4px 12px rgba(15, 23, 42, 0.04))",
-            }}
-          >
-            {/* Unified Card SVG Background & Border */}
-            <svg
-              className="absolute inset-0 w-full h-full pointer-events-none z-0"
-              style={{ overflow: "visible" }}
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="quoteCardBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ffffff" />
-                  <stop offset="50%" stopColor="#f8faff" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#ffffff" />
-                </linearGradient>
-                <mask id="quoteNotchMask" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000">
-                  <rect x="0" y="0" width="4000" height="4000" fill="white" />
-                  {/* Desktop Cutout */}
-                  <path
-                    className="hidden sm:block"
-                    d="M -20,-20 L 220,-20 L 220,1 A 28,28 0 0 0 192,28 A 28,28 0 0 1 164,56 L 28,56 A 28,28 0 0 0 1,84 L -20,84 Z"
-                    fill="black"
-                  />
-                  {/* Mobile Cutout */}
-                  <path
-                    className="block sm:hidden"
-                    d="M -20,-20 L 176,-20 L 176,1 A 24,24 0 0 0 152,24 A 24,24 0 0 1 128,48 L 24,48 A 24,24 0 0 0 1,72 L -20,72 Z"
-                    fill="black"
-                  />
-                </mask>
-              </defs>
-
-              {/* Desktop Card */}
-              <rect
-                className="hidden sm:block"
-                x="1"
-                y="1"
-                style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }}
-                rx="36"
-                ry="36"
-                fill="url(#quoteCardBgGrad)"
-                stroke="#2563eb"
-                strokeWidth="2"
-                mask="url(#quoteNotchMask)"
-              />
-              <path
-                className="hidden sm:block"
-                d="M 1,84 A 28,28 0 0 1 28,56 L 164,56 A 28,28 0 0 0 192,28 A 28,28 0 0 1 220,1"
-                stroke="#2563eb"
-                strokeWidth="2"
-                fill="none"
-              />
-
-              {/* Mobile Card */}
-              <rect
-                className="block sm:hidden"
-                x="1"
-                y="1"
-                style={{ width: "calc(100% - 2px)", height: "calc(100% - 2px)" }}
-                rx="28"
-                ry="28"
-                fill="url(#quoteCardBgGrad)"
-                stroke="#2563eb"
-                strokeWidth="2"
-                mask="url(#quoteNotchMask)"
-              />
-              <path
-                className="block sm:hidden"
-                d="M 1,72 A 24,24 0 0 1 24,48 L 128,48 A 24,24 0 0 0 152,24 A 24,24 0 0 1 176,1"
-                stroke="#2563eb"
-                strokeWidth="2"
-                fill="none"
-              />
-            </svg>
-
-            {/* Inner Content Area with optimal vertical breathing room below notch curve */}
-            <div className="relative z-10 p-6 sm:p-10 md:p-12 pt-24 sm:pt-28 md:pt-32">
+        <div className="container px-4 mx-auto md:px-8 relative z-10 max-w-4xl">
+          <div className="ot-quote-card-container">
+            <BlueNotchCard notchLabel={`Step ${currentStep} of 3`}>
               {/* Multi-step Progress Stepper (Modern Unified Track UI/UX) */}
               <div className="max-w-xl mx-auto mb-9 sm:mb-11">
                 {/* Unified Segmented Pill Track */}
@@ -902,13 +789,10 @@ function GetQuote() {
               </div>
             )}
           </form>
-            </div>
+            </BlueNotchCard>
           </div>
         </div>
-
-       
-       
-      </div>
+      </section>
 
       {/* Success Alert Popup */}
       {showSuccessAlert && (
@@ -935,130 +819,13 @@ function GetQuote() {
       />
 
       <style jsx>{`
-        /* Page Elements Entrance & Ambient Animations */
-        /* Home Arrow Entrance & Periodic 5-Second Attention Nudge */
-        .ot-back-btn {
-          animation: backBtnEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-            homeArrowNudge 5s ease-in-out 1.8s infinite;
-        }
-        @keyframes backBtnEntrance {
-          0% {
-            opacity: 0;
-            transform: translateX(-24px) scale(0.9);
-          }
-          100% {
-            opacity: 1;
-            transform: translateX(0) scale(1);
-          }
-        }
-        @keyframes homeArrowNudge {
-          0%,
-          100% {
-            transform: translateX(0) scale(1);
-            box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.12);
-          }
-          /* Quick noticeable wiggle/shake during first ~0.8s */
-          3% {
-            transform: translateX(-5px) rotate(-4deg) scale(1.06);
-            border-color: #93c5fd;
-            box-shadow: 0 8px 24px -2px rgba(37, 99, 235, 0.28), 0 0 0 4px rgba(37, 99, 235, 0.15);
-          }
-          6% {
-            transform: translateX(3.5px) rotate(3deg) scale(1.06);
-            border-color: #60a5fa;
-          }
-          9% {
-            transform: translateX(-4px) rotate(-2deg) scale(1.05);
-            border-color: #3b82f6;
-          }
-          12% {
-            transform: translateX(2px) rotate(1deg) scale(1.03);
-          }
-          15% {
-            transform: translateX(-1px) rotate(0deg) scale(1.01);
-          }
-          18%,
-          99% {
-            transform: translateX(0) scale(1);
-            box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.12);
-            border-color: #e2e8f0;
-          }
-        }
-
-        .ot-back-btn:not(:hover) .ot-back-icon {
-          animation: iconNudge 5s ease-in-out 1.8s infinite;
-        }
-        @keyframes iconNudge {
-          0%,
-          18%,
-          100% {
-            transform: translateX(0);
-            color: #334155;
-          }
-          3%,
-          9% {
-            transform: translateX(-3px);
-            color: #2563eb;
-          }
-          6%,
-          12% {
-            transform: translateX(1.5px);
-            color: #2563eb;
-          }
-        }
-
-        .ot-back-ripple {
-          animation: ripplePulse 5s ease-out 1.8s infinite;
-          opacity: 0;
-        }
-        @keyframes ripplePulse {
-          0% {
-            transform: scale(1);
-            opacity: 0;
-          }
-          2% {
-            opacity: 0.8;
-          }
-          15% {
-            transform: scale(1.55);
-            opacity: 0;
-          }
-          16%,
-          100% {
-            transform: scale(1);
-            opacity: 0;
-          }
-        }
-
-        .ot-back-btn:hover {
-          animation-play-state: paused;
-        }
-        .ot-back-btn:hover .ot-back-icon,
-        .ot-back-btn:hover .ot-back-ripple {
-          animation-play-state: paused;
-        }
-
-        .ot-quote-header {
-          animation: quoteHeaderIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes quoteHeaderIn {
-          0% {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
         .ot-quote-card-container {
-          animation: quoteCardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+          animation: quoteCardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         @keyframes quoteCardEntrance {
           0% {
             opacity: 0;
-            transform: translateY(32px) scale(0.985);
+            transform: translateY(22px) scale(0.99);
           }
           100% {
             opacity: 1;
@@ -1082,7 +849,7 @@ function GetQuote() {
             opacity: 0.8;
           }
           100% {
-            transform: translate(-50%, -18px) scale(1.08);
+            transform: translate(-50%, -14px) scale(1.06);
             opacity: 1;
           }
         }
@@ -1091,7 +858,7 @@ function GetQuote() {
             transform: translate(0, 0) scale(1);
           }
           100% {
-            transform: translate(24px, -20px) scale(1.15);
+            transform: translate(20px, -16px) scale(1.12);
           }
         }
         @keyframes floatAmbientRight {
@@ -1099,7 +866,7 @@ function GetQuote() {
             transform: translate(0, 0) scale(1);
           }
           100% {
-            transform: translate(-22px, 22px) scale(1.12);
+            transform: translate(-20px, 18px) scale(1.1);
           }
         }
 
@@ -1198,83 +965,6 @@ function GetQuote() {
           100% {
             transform: scale(1.05);
           }
-        }
-
-        /* Field Floating Labels & Inputs */
-        .ot-field-group {
-          position: relative;
-          padding-top: 0.5rem;
-        }
-        .ot-field-label {
-          position: absolute;
-          left: 1.25rem;
-          top: 0;
-          background: #ffffff;
-          padding: 0 0.45rem;
-          font-size: 0.75rem;
-          font-weight: 600;
-          color: #475569;
-          pointer-events: none;
-          transition: color 0.25s cubic-bezier(0.16, 1, 0.3, 1), font-weight 0.2s ease;
-          z-index: 10;
-        }
-        .ot-field-group:focus-within .ot-field-label {
-          color: #2563eb;
-        }
-
-        .ot-pill-input {
-          width: 100%;
-          padding: 0.85rem 1.35rem;
-          border-radius: 9999px;
-          background: #ffffff;
-          border: 1.5px solid #cbd5e1;
-          color: #0f172a;
-          font-size: 0.925rem;
-          outline: none;
-          transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .ot-pill-input::placeholder {
-          color: #94a3b8;
-        }
-        .ot-pill-input:focus {
-          border-color: #2563eb;
-          box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
-          background: #ffffff;
-        }
-
-        .ot-pill-textarea {
-          width: 100%;
-          padding: 0.9rem 1.35rem;
-          border-radius: 1.5rem;
-          background: #ffffff;
-          border: 1.5px solid #cbd5e1;
-          color: #0f172a;
-          font-size: 0.925rem;
-          outline: none;
-          transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .ot-pill-textarea::placeholder {
-          color: #94a3b8;
-        }
-        .ot-pill-textarea:focus {
-          border-color: #2563eb;
-          box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
-          background: #ffffff;
-        }
-
-        .ot-pill-input.has-error,
-        .ot-pill-textarea.has-error {
-          border-color: #ef4444;
-        }
-        .ot-pill-input.has-error:focus,
-        .ot-pill-textarea.has-error:focus {
-          border-color: #ef4444;
-          box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
-        }
-        .ot-field-group.has-error .ot-field-label {
-          color: #ef4444 !important;
         }
 
         @keyframes arrowSwipeRight {

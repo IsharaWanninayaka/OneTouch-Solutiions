@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import PopupAlert from "../components/Alert";
 import ErrorPopup from "../components/ErrorPopup";
+import { PageHero, NotchedPanel, BlueNotchCard } from "../components/PageShell";
 
 function StartProject() {
   const [selectedPackage, setSelectedPackage] = useState(null);
@@ -82,6 +83,15 @@ function StartProject() {
     }));
   };
 
+  const handleSelectPackage = (pkgId) => {
+    setSelectedPackage(pkgId);
+    const formEl = document.getElementById("project-form");
+    if (formEl) {
+      const y = formEl.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  };
+
   const retrySendFunction = () => {
     setShowError(false);
     handleSubmit();
@@ -152,193 +162,244 @@ function StartProject() {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24 bg-slate-950 text-white relative tech-grid-pattern overflow-hidden">
-      <div className="container px-4 mx-auto md:px-8 relative z-10">
-        
-        {/* Header */}
-        <div className="max-w-3xl mx-auto mb-16 text-center">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            <i className="fas fa-rocket mr-2"></i> Kickstart Your Vision
-          </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-            Start Your <span className="gradient-text">Project Today</span>
-          </h1>
-          <p className="text-slate-400 text-lg">
-            Choose a tailored engineering tier or submit custom specifications for immediate project scope estimation.
-          </p>
+    <div className="bg-white text-slate-900">
+      <PageHero
+        breadcrumb="Start Your Project"
+        title="Start Your "
+        highlight="Project Today"
+        subtitle="Choose a tailored engineering tier or submit custom specifications for immediate project scope estimation."
+        scrollTarget="#page-content"
+        scrollLabel="View tiers"
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById("project-form");
+              if (el) {
+                const y = el.getBoundingClientRect().top + window.scrollY - 96;
+                window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+              }
+            }}
+            className="px-7 py-3 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-full shadow-xl shadow-blue-600/30 transition-all duration-200 flex items-center gap-2 group"
+          >
+            <span>Submit Project Specs</span>
+            <i className="fas fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1" />
+          </button>
         </div>
+      </PageHero>
 
-        {/* Packages Grid */}
-        <div className="mb-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`relative rounded-3xl p-8 bg-slate-900/80 backdrop-blur-xl border transition-all duration-300 flex flex-col justify-between ${
-                  selectedPackage === pkg.id
-                    ? "border-blue-500 ring-2 ring-blue-500/40 bg-slate-900"
-                    : pkg.recommended
-                    ? "border-blue-500/60 shadow-xl shadow-blue-600/10"
-                    : "border-slate-800 hover:border-slate-700"
-                }`}
-              >
-                {pkg.recommended && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold bg-blue-600 text-white shadow-lg uppercase tracking-wider">
-                    Most Popular
-                  </span>
-                )}
+      <div id="page-content" className="bg-white py-10 md:py-14 space-y-14 md:space-y-20">
+        {/* Packages Grid inside signature #f2f6ff notched card */}
+        <section className="px-3 sm:px-4">
+          <div className="max-w-7xl mx-auto">
+            <NotchedPanel tabLabel="Engagement Tiers">
+              <div className="text-center max-w-2xl mx-auto mb-12">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                  Flexible <span className="gradient-text font-black">Engineering Tiers</span>
+                </h2>
+                <p className="text-slate-600 text-sm sm:text-base">
+                  Select a package to pre-attach it to your project brief, or jump straight to custom specifications.
+                </p>
+              </div>
 
-                <div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{pkg.name}</h3>
-                  <div className="text-3xl font-extrabold text-blue-400 mb-4">{pkg.price}</div>
-                  <p className="text-slate-400 text-sm mb-6 leading-relaxed">{pkg.description}</p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-6xl mx-auto">
+                {packages.map((pkg) => {
+                  const isSelected = selectedPackage === pkg.id;
+                  return (
+                    <div
+                      key={pkg.id}
+                      className={`relative rounded-[28px] p-7 sm:p-8 bg-white transition-all duration-300 flex flex-col justify-between ${
+                        isSelected
+                          ? "border-2 border-blue-600 ring-4 ring-blue-500/15 shadow-xl shadow-blue-600/10"
+                          : pkg.recommended
+                          ? "border-2 border-blue-500/80 shadow-lg shadow-blue-600/10"
+                          : "border border-slate-200/90 hover:border-blue-300 hover:shadow-lg"
+                      }`}
+                    >
+                      {pkg.recommended && (
+                        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white shadow-md uppercase tracking-wider whitespace-nowrap">
+                          Most Popular
+                        </span>
+                      )}
 
-                  <ul className="space-y-3 mb-8">
-                    {pkg.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-xs font-medium text-slate-300">
-                        <i className="fas fa-check-circle text-emerald-400 mr-2.5 text-sm"></i>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                      <div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">{pkg.name}</h3>
+                        <div className="text-3xl font-extrabold text-blue-600 mb-3">{pkg.price}</div>
+                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">{pkg.description}</p>
+
+                        <ul className="space-y-3 mb-8">
+                          {pkg.features.map((feature, idx) => (
+                            <li key={idx} className="flex items-center text-xs sm:text-sm font-medium text-slate-700">
+                              <i className="fas fa-check-circle text-emerald-500 mr-2.5 text-sm shrink-0" />
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => handleSelectPackage(pkg.id)}
+                        className={`w-full py-3.5 px-6 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 active:scale-95 ${
+                          isSelected
+                            ? "bg-blue-600 text-white shadow-lg shadow-blue-600/25"
+                            : "bg-slate-100 text-slate-800 hover:bg-blue-600 hover:text-white"
+                        }`}
+                      >
+                        {isSelected ? "✓ Package Selected" : "Select Tier"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </NotchedPanel>
+          </div>
+        </section>
+
+        {/* Custom Specification Form inside BlueNotchCard matching Contact & GetQuote */}
+        <section id="project-form" className="container px-4 mx-auto sm:px-6 lg:px-8 max-w-4xl pb-4">
+          <BlueNotchCard notchLabel="Project Brief">
+            <div className="text-center max-w-xl mx-auto mb-9">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+                Project <span className="gradient-text font-black">Specifications</span> Form
+              </h2>
+              <p className="text-slate-500 text-xs sm:text-sm">
+                Tell us about your tech stack preferences, deliverables, and timelines.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="ot-field-group">
+                  <input
+                    type="text"
+                    id="sp-name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Jane Smith"
+                    className="ot-pill-input"
+                    required
+                  />
+                  <label htmlFor="sp-name" className="ot-field-label">
+                    Full Name <span className="text-blue-600">*</span>
+                  </label>
                 </div>
 
+                <div className="ot-field-group">
+                  <input
+                    type="email"
+                    id="sp-email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="jane@company.com"
+                    className="ot-pill-input"
+                    required
+                  />
+                  <label htmlFor="sp-email" className="ot-field-label">
+                    Email Address <span className="text-blue-600">*</span>
+                  </label>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="ot-field-group">
+                  <input
+                    type="text"
+                    id="sp-company"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleChange}
+                    placeholder="Acme Corp"
+                    className="ot-pill-input"
+                  />
+                  <label htmlFor="sp-company" className="ot-field-label">
+                    Company / Organization
+                  </label>
+                </div>
+
+                <div className="ot-field-group">
+                  <select
+                    id="sp-type"
+                    name="projectType"
+                    value={formData.projectType}
+                    onChange={handleChange}
+                    className="ot-pill-input"
+                    required
+                  >
+                    <option value="">Select Domain / Solution Type</option>
+                    {projectTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                  <label htmlFor="sp-type" className="ot-field-label">
+                    Project Domain <span className="text-blue-600">*</span>
+                  </label>
+                </div>
+              </div>
+
+              <div className="ot-field-group">
+                <textarea
+                  id="sp-description"
+                  name="description"
+                  value={formData.description}
+                  onChange={handleChange}
+                  rows="5"
+                  placeholder="Outline your project scope, hardware requirements (if IoT), target users, and key deliverables..."
+                  className="ot-pill-textarea resize-none"
+                  required
+                />
+                <label htmlFor="sp-description" className="ot-field-label">
+                  Project Overview &amp; Scope <span className="text-blue-600">*</span>
+                </label>
+              </div>
+
+              {selectedPackage && (
+                <div className="p-4 rounded-2xl bg-[#f2f6ff] border border-blue-200 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs shrink-0">
+                      <i className="fas fa-check" />
+                    </span>
+                    <span className="text-sm font-medium text-slate-700">
+                      Selected Package:{" "}
+                      <strong className="text-slate-900">
+                        {packages.find((p) => p.id === selectedPackage).name}
+                      </strong>
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPackage(null)}
+                    className="text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors"
+                  >
+                    Clear
+                  </button>
+                </div>
+              )}
+
+              <div className="pt-3 text-center">
                 <button
-                  onClick={() => setSelectedPackage(pkg.id)}
-                  className={`w-full py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-200 ${
-                    selectedPackage === pkg.id
-                      ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30"
-                      : "bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white"
-                  }`}
+                  type="submit"
+                  disabled={isSending}
+                  className="w-full md:w-auto px-10 py-3.5 text-sm font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-500 shadow-xl shadow-blue-600/25 transition-all duration-200 active:scale-95 disabled:opacity-70"
                 >
-                  {selectedPackage === pkg.id ? "✓ Package Selected" : "Select Tier"}
+                  {isSending ? (
+                    <span className="flex items-center justify-center gap-2">
+                      <i className="fas fa-spinner fa-spin" />
+                      <span>Submitting Specification...</span>
+                    </span>
+                  ) : (
+                    "Transmit Project Specs"
+                  )}
                 </button>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Custom Specification Form */}
-        <div className="max-w-4xl mx-auto p-8 md:p-12 rounded-3xl bg-slate-900/90 border border-slate-800 backdrop-blur-xl shadow-2xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-2">
-            Project Specifications Form
-          </h2>
-          <p className="text-slate-400 text-sm text-center mb-10">
-            Tell us about your tech stack preferences, deliverables, and timelines.
-          </p>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                  Full Name <span className="text-blue-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Jane Smith"
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                  Email Address <span className="text-blue-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="jane@company.com"
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                  Company / Organization
-                </label>
-                <input
-                  type="text"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  placeholder="Acme Corp"
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                  Project Domain <span className="text-blue-500">*</span>
-                </label>
-                <select
-                  name="projectType"
-                  value={formData.projectType}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm"
-                  required
-                >
-                  <option value="">Select Domain / Solution Type</option>
-                  {projectTypes.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                Project Overview & Scope <span className="text-blue-500">*</span>
-              </label>
-              <textarea
-                name="description"
-                value={formData.description}
-                onChange={handleChange}
-                rows="6"
-                placeholder="Outline your project scope, hardware requirements (if IoT), target users, and key deliverables..."
-                className="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm resize-none"
-                required
-              ></textarea>
-            </div>
-
-            {selectedPackage && (
-              <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center gap-3">
-                <i className="fas fa-check-circle text-blue-400 text-lg"></i>
-                <span className="text-sm font-medium text-slate-200">
-                  Selected Package: <strong className="text-white">{packages.find((p) => p.id === selectedPackage).name}</strong>
-                </span>
-              </div>
-            )}
-
-            <div className="pt-4 text-center">
-              <button
-                type="submit"
-                disabled={isSending}
-                className="w-full md:w-auto px-12 py-4 text-sm font-bold text-white bg-blue-600 rounded-xl hover:bg-blue-500 shadow-xl shadow-blue-600/30 transition-all duration-200"
-              >
-                {isSending ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <i className="fas fa-spinner fa-spin"></i>
-                    <span>Submitting Specification...</span>
-                  </span>
-                ) : (
-                  "Transmit Project Specs"
-                )}
-              </button>
-            </div>
-          </form>
-        </div>
-
+            </form>
+          </BlueNotchCard>
+        </section>
       </div>
 
       {/* Success Alert */}
