@@ -18,7 +18,9 @@ function Hero({ isLoaded = true }) {
     { id: 1, title: "Enterprise Web Platform", img: "/images/site.png" },
     { id: 2, title: "Hotel Booking Website", img: "/images/hotel%20site.png" },
     { id: 3, title: "Electro Mart E-Commerce", img: "/images/electro%20mart%20web%20site.png" },
-    { id: 4, title: "Coffee Shop Web Platform", img: "/images/coffeeshop%20web.png" }
+    { id: 4, title: "Coffee Shop Web Platform", img: "/images/coffeeshop%20web.png" },
+    { id: 5, title: "Clothin Shop Web Platform", img: "/images/clothing%20web.png" },
+    { id: 6, title: "Phamarcy Web Platform", img: "/images/phamarcytical%20mgn.png" }
   ];
 
   const [activeMobileIndex, setActiveMobileIndex] = useState(0);
@@ -57,33 +59,30 @@ function Hero({ isLoaded = true }) {
             <div className="lg:col-span-7 text-left">
               {/* Main Headline - Crisp Decelerated Entrance */}
               <h1
-                className={`text-4xl sm:text-5xl md:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.12] mb-5 text-white max-w-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isLoaded
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-10"
-                }`}
+                className={`text-4xl sm:text-5xl md:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.12] mb-5 text-white max-w-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 translate-x-10"
+                  }`}
               >
                 Engineering High Performance <span className="gradient-text-animated">Digital Products</span> & Hardware Solutions
               </h1>
 
               {/* Description - Crisp Decelerated Entrance */}
               <p
-                className={`max-w-xl text-base sm:text-lg text-slate-200/90 font-normal leading-relaxed mb-8 transition-all duration-700 delay-[80ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isLoaded
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-10"
-                }`}
+                className={`max-w-xl text-base sm:text-lg text-slate-200/90 font-normal leading-relaxed mb-8 transition-all duration-700 delay-[80ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 translate-x-10"
+                  }`}
               >
                 OneTouch Solutions builds custom web platforms, mobile applications, enterprise cloud systems, and smart IoT hardware integration tailored for ambitious businesses.
               </p>
 
               {/* CTAs matching sample pill style */}
               <div
-                className={`flex flex-wrap items-center gap-4 mb-10 transition-all duration-700 delay-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isLoaded
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-8"
-                }`}
+                className={`flex flex-wrap items-center gap-4 mb-10 transition-all duration-700 delay-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 translate-x-8"
+                  }`}
               >
                 <button
                   onClick={() => navigate("/start-project")}
@@ -103,11 +102,10 @@ function Hero({ isLoaded = true }) {
 
               {/* Key Metrics Strip with Smooth Visible Count-Up Animation */}
               <div
-                className={`pt-6 border-t border-slate-800/70 grid grid-cols-3 gap-6 max-w-xl transition-all duration-700 delay-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isLoaded
-                    ? "opacity-100 translate-x-0"
-                    : "opacity-0 translate-x-8"
-                }`}
+                className={`pt-6 border-t border-slate-800/70 grid grid-cols-3 gap-6 max-w-xl transition-all duration-700 delay-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                  ? "opacity-100 translate-x-0"
+                  : "opacity-0 translate-x-8"
+                  }`}
               >
                 <div>
                   <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
@@ -132,9 +130,8 @@ function Hero({ isLoaded = true }) {
 
             {/* Right Live Device Showcase (Laptop + Mobile Phone) - Positioned smoothly closer to the text */}
             <div
-              className={`lg:col-span-5 relative flex justify-center lg:justify-center lg:-translate-x-6 xl:-translate-x-10 lg:-translate-y-6 xl:-translate-y-8 select-none cursor-default transition-all duration-700 delay-150 ease-out ${
-                isLoaded ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-95"
-              }`}
+              className={`lg:col-span-5 relative flex justify-center lg:justify-center lg:-translate-x-6 xl:-translate-x-10 lg:-translate-y-6 xl:-translate-y-8 select-none cursor-default transition-all duration-700 delay-150 ease-out ${isLoaded ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-95"
+                }`}
             >
               <div className="relative w-full max-w-lg select-none" onContextMenu={(e) => e.preventDefault()}>
 

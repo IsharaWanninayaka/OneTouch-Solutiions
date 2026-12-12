@@ -11,6 +11,7 @@ import GoogleReviews from './components/GoogleReviews'
 import Footer from './components/Footer'
 import CookieConsent from './pages/CookieConsentBanner'
 import ScrollToTop from './components/ScrollToTop'
+import SEO from './components/SEO'
 
 // Code-split secondary routes to keep initial bundle lean and fast
 const GetQuote = lazy(() => import('./pages/GetQuote'))
@@ -84,26 +85,139 @@ function AppLayout({ isLoading }) {
         {/* Hide header on /get-quote */}
         {!isGetQuotePage && <Header />}
         <Suspense fallback={<RouteFallback />}>
+
           <Routes>
-            <Route path="/" element={
-              <main>
-                <Hero isLoaded={!isLoading} />
-                <Services />
-                <Services2 />
-                <About />
-                <Contact />
-                <GoogleReviews />
-              </main>
-            } />
-            <Route path="/get-quote" element={<GetQuote />} />
-            <Route path="/more-about" element={<MoreAbout />} />
-            <Route path="/start-project" element={<StartProject />} />
-            <Route path="/our-work" element={<ViewOurWork />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/cookie-policy" element={<CookiePolicy />} />
+            {/* Home Page */}
+            <Route
+              path="/"
+              element={
+                <>
+                  <SEO
+                    title="OneTouch Solutions | Software Development & Digital Solutions"
+                    description="OneTouch Solutions delivers modern software development, mobile applications, web solutions and digital services for businesses."
+                    path="/"
+                  />
+                  <main>
+                    <Hero isLoaded={!isLoading} />
+                    <Services />
+                    <Services2 />
+                    <About />
+                    <Contact />
+                    <GoogleReviews />
+                  </main>
+                </>
+              }
+            />
+
+            {/* Get a Quote */}
+            <Route
+              path="/get-quote"
+              element={
+                <>
+                  <SEO
+                    title="Get a Quote | OneTouch Solutions"
+                    description="Request a quotation for your software development, mobile application or web development project."
+                    path="/get-quote"
+                  />
+                  <GetQuote />
+                </>
+              }
+            />
+
+            {/* About */}
+            <Route
+              path="/more-about"
+              element={
+                <>
+                  <SEO
+                    title="About Us | OneTouch Solutions"
+                    description="Learn more about OneTouch Solutions, our team, our approach and the digital solutions we provide."
+                    path="/more-about"
+                  />
+                  <MoreAbout />
+                </>
+              }
+            />
+
+            {/* Start a Project */}
+            <Route
+              path="/start-project"
+              element={
+                <>
+                  <SEO
+                    title="Start Your Project | OneTouch Solutions"
+                    description="Start your next software development project with OneTouch Solutions. Tell us about your requirements."
+                    path="/start-project"
+                  />
+                  <StartProject />
+                </>
+              }
+            />
+
+            {/* Our Work */}
+            <Route
+              path="/our-work"
+              element={
+                <>
+                  <SEO
+                    title="Our Work & Projects | OneTouch Solutions"
+                    description="Explore projects and digital solutions developed by OneTouch Solutions."
+                    path="/our-work"
+                  />
+                  <ViewOurWork />
+                </>
+              }
+            />
+
+            {/* Privacy Policy */}
+            <Route
+              path="/privacy-policy"
+              element={
+                <>
+                  <SEO
+                    title="Privacy Policy | OneTouch Solutions"
+                    description="Read the OneTouch Solutions privacy policy to understand how information is collected and handled."
+                    path="/privacy-policy"
+                  />
+                  <PrivacyPolicy />
+                </>
+              }
+            />
+
+            {/* Terms of Service */}
+            <Route
+              path="/terms-of-service"
+              element={
+                <>
+                  <SEO
+                    title="Terms of Service | OneTouch Solutions"
+                    description="Review the terms and conditions governing the use of OneTouch Solutions services."
+                    path="/terms-of-service"
+                  />
+                  <TermsOfService />
+                </>
+              }
+            />
+
+            {/* Cookie Policy */}
+            <Route
+              path="/cookie-policy"
+              element={
+                <>
+                  <SEO
+                    title="Cookie Policy | OneTouch Solutions"
+                    description="Learn how OneTouch Solutions uses cookies and similar technologies on its website."
+                    path="/cookie-policy"
+                  />
+                  <CookiePolicy />
+                </>
+              }
+            />
+
+            {/* Unknown Routes */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+
         </Suspense>
         {/* Hide footer on /get-quote */}
         {!isGetQuotePage && <Footer />}
