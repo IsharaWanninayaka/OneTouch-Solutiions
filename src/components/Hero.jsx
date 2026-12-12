@@ -35,10 +35,10 @@ function Hero({ isLoaded = true }) {
   }, [mobileScreens.length, laptopScreens.length]);
 
   return (
-    <div className="w-full relative bg-white pl-4 sm:pl-6 md:pl-8 lg:pl-10 pt-3 sm:pt-4 md:pt-4 pb-3 sm:pb-4 md:pb-6">
+    <div className="w-full relative bg-white pl-2.5 sm:pl-6 md:pl-8 lg:pl-10 pt-2.5 sm:pt-4 md:pt-4 pb-2.5 sm:pb-4 md:pb-6">
       <section
         id="home"
-        className="relative pt-28 pb-20 md:pt-32 md:pb-28 bg-slate-950 text-white overflow-hidden rounded-tl-[32px] sm:rounded-tl-[40px] md:rounded-tl-[48px] rounded-bl-[32px] sm:rounded-bl-[40px] md:rounded-bl-[48px]"
+        className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-32 md:pb-28 bg-slate-950 text-white overflow-hidden rounded-tl-[26px] sm:rounded-tl-[40px] md:rounded-tl-[48px] rounded-bl-[26px] sm:rounded-bl-[40px] md:rounded-bl-[48px]"
       >
         {/* Background Silk Wave Image from User */}
         <div
@@ -59,7 +59,7 @@ function Hero({ isLoaded = true }) {
             <div className="lg:col-span-7 text-left">
               {/* Main Headline - Crisp Decelerated Entrance */}
               <h1
-                className={`text-4xl sm:text-5xl md:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.12] mb-5 text-white max-w-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                className={`text-[1.85rem] sm:text-5xl md:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.15] sm:leading-[1.12] mb-4 sm:mb-5 text-white max-w-2xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
                   ? "opacity-100 translate-x-0"
                   : "opacity-0 translate-x-10"
                   }`}
@@ -69,7 +69,7 @@ function Hero({ isLoaded = true }) {
 
               {/* Description - Crisp Decelerated Entrance */}
               <p
-                className={`max-w-xl text-base sm:text-lg text-slate-200/90 font-normal leading-relaxed mb-8 transition-all duration-700 delay-[80ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                className={`max-w-xl text-[15px] sm:text-lg text-slate-200/90 font-normal leading-relaxed mb-7 sm:mb-8 transition-all duration-700 delay-[80ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
                   ? "opacity-100 translate-x-0"
                   : "opacity-0 translate-x-10"
                   }`}
@@ -79,61 +79,61 @@ function Hero({ isLoaded = true }) {
 
               {/* CTAs matching sample pill style */}
               <div
-                className={`flex flex-wrap items-center gap-4 mb-10 transition-all duration-700 delay-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                className={`flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-8 sm:mb-10 transition-all duration-700 delay-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
                   ? "opacity-100 translate-x-0"
                   : "opacity-0 translate-x-8"
                   }`}
               >
                 <button
                   onClick={() => navigate("/start-project")}
-                  className="px-8 py-3.5 text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-full shadow-xl shadow-blue-600/30 hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2.5 group"
+                  className="w-full sm:w-auto px-7 sm:px-8 py-3.5 text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-full shadow-xl shadow-blue-600/30 hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2.5 group"
                 >
                   <span>Start Your Project</span>
                   <i className="fas fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1"></i>
                 </button>
 
                 <button
-                  onClick={() => navigate("/our-work")}
-                  className="px-8 py-3.5 text-sm sm:text-base font-medium text-slate-900 bg-white hover:bg-slate-100 rounded-full shadow-lg shadow-black/10 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center"
+                  onClick={() => navigate("/insights")}
+                  className="w-full sm:w-auto px-7 sm:px-8 py-3.5 text-sm sm:text-base font-medium text-slate-900 bg-white hover:bg-slate-100 rounded-full shadow-lg shadow-black/10 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center"
                 >
-                  <span>Explore Portfolio</span>
+                  <span>Explore Insights</span>
                 </button>
               </div>
 
               {/* Key Metrics Strip with Smooth Visible Count-Up Animation */}
               <div
-                className={`pt-6 border-t border-slate-800/70 grid grid-cols-3 gap-6 max-w-xl transition-all duration-700 delay-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
+                className={`pt-5 sm:pt-6 border-t border-slate-800/70 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl transition-all duration-700 delay-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLoaded
                   ? "opacity-100 translate-x-0"
                   : "opacity-0 translate-x-8"
                   }`}
               >
                 <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
+                  <div className="text-xl sm:text-3xl lg:text-4xl font-semibold text-white">
                     <CountUp end={50} suffix="+" duration={1500} trigger={isLoaded} />
                   </div>
-                  <div className="text-xs sm:text-sm text-slate-400 font-normal mt-1">Projects Delivered</div>
+                  <div className="text-[11px] sm:text-sm text-slate-400 font-normal mt-1 leading-tight">Projects Delivered</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
+                  <div className="text-xl sm:text-3xl lg:text-4xl font-semibold text-white">
                     <CountUp end={99.9} decimals={1} suffix="%" duration={1700} trigger={isLoaded} />
                   </div>
-                  <div className="text-xs sm:text-sm text-slate-400 font-normal mt-1">Uptime & Reliability</div>
+                  <div className="text-[11px] sm:text-sm text-slate-400 font-normal mt-1 leading-tight">Uptime & Reliability</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-white">
+                  <div className="text-xl sm:text-3xl lg:text-4xl font-semibold text-white">
                     <CountUp end={100} suffix="%" duration={1900} trigger={isLoaded} />
                   </div>
-                  <div className="text-xs sm:text-sm text-slate-400 font-normal mt-1">Custom Architecture</div>
+                  <div className="text-[11px] sm:text-sm text-slate-400 font-normal mt-1 leading-tight">Custom Architecture</div>
                 </div>
               </div>
             </div>
 
             {/* Right Live Device Showcase (Laptop + Mobile Phone) - Positioned smoothly closer to the text */}
             <div
-              className={`lg:col-span-5 relative flex justify-center lg:justify-center lg:-translate-x-6 xl:-translate-x-10 lg:-translate-y-6 xl:-translate-y-8 select-none cursor-default transition-all duration-700 delay-150 ease-out ${isLoaded ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-95"
+              className={`lg:col-span-5 relative flex justify-center lg:justify-center lg:-translate-x-6 xl:-translate-x-10 lg:-translate-y-6 xl:-translate-y-8 pb-4 sm:pb-0 select-none cursor-default transition-all duration-700 delay-150 ease-out ${isLoaded ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-95"
                 }`}
             >
-              <div className="relative w-full max-w-lg select-none" onContextMenu={(e) => e.preventDefault()}>
+              <div className="relative w-full max-w-lg pl-2 sm:pl-0 select-none" onContextMenu={(e) => e.preventDefault()}>
 
                 {/* Ambient Halo Glow */}
                 <div className="absolute -inset-4 bg-gradient-to-tr from-blue-600/30 via-indigo-600/20 to-cyan-500/25 rounded-3xl blur-2xl opacity-70 pointer-events-none"></div>
@@ -181,13 +181,13 @@ function Hero({ isLoaded = true }) {
                 </div>
 
                 {/* 2. iPhone Mobile Phone Mockup Frame (Foreground Left Overlapping) */}
-                <div className="absolute -bottom-3 -left-2 sm:-bottom-4 sm:-left-5 z-30 w-[135px] sm:w-[160px] md:w-[175px] rounded-[28px] sm:rounded-[34px] bg-slate-950 p-1.5 sm:p-2 border-2 sm:border-[3px] border-slate-700 shadow-2xl shadow-black/90 select-none">
+                <div className="absolute -bottom-3 left-0 sm:-bottom-4 sm:-left-5 z-30 w-[108px] sm:w-[160px] md:w-[175px] rounded-[22px] sm:rounded-[34px] bg-slate-950 p-1 sm:p-2 border-2 sm:border-[3px] border-slate-700 shadow-2xl shadow-black/90 select-none">
                   {/* Phone Screen Container */}
-                  <div className="relative aspect-[9/19.5] rounded-[22px] sm:rounded-[26px] bg-slate-950 overflow-hidden border border-slate-800 select-none">
+                  <div className="relative aspect-[9/19.5] rounded-[18px] sm:rounded-[26px] bg-slate-950 overflow-hidden border border-slate-800 select-none">
 
                     {/* Dynamic Island / Notch */}
-                    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-14 sm:w-16 h-3.5 bg-black rounded-full z-30 flex items-center justify-end px-2 select-none pointer-events-none">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500/60"></span>
+                    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-11 sm:w-16 h-2.5 sm:h-3.5 bg-black rounded-full z-30 flex items-center justify-end px-1.5 sm:px-2 select-none pointer-events-none">
+                      <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-blue-500/60"></span>
                     </div>
 
                     {/* Auto-cycling Mobile Screenshots (Protected from copy/drag) */}
@@ -215,7 +215,7 @@ function Hero({ isLoaded = true }) {
                 </div>
 
                 {/* Device Carousel Dots Control */}
-                <div className="flex justify-end gap-1.5 mt-4 pr-2">
+                <div className="flex justify-center sm:justify-end gap-2 mt-5 sm:mt-4 pr-0 sm:pr-2">
                   {mobileScreens.map((_, idx) => (
                     <button
                       key={idx}
@@ -247,7 +247,7 @@ function Hero({ isLoaded = true }) {
                 window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" });
               }
             }}
-            className="relative bg-white transition-colors duration-200 w-36 sm:w-44 md:w-52 h-10 sm:h-11 md:h-12 rounded-tl-[20px] md:rounded-tl-[24px] flex items-center justify-center cursor-pointer group select-none"
+            className="relative bg-white transition-colors duration-200 w-32 sm:w-44 md:w-52 h-9 sm:h-11 md:h-12 rounded-tl-[18px] sm:rounded-tl-[20px] md:rounded-tl-[24px] flex items-center justify-center cursor-pointer group select-none"
             title="Scroll down"
           >
             {/* Left Concave Inverted Corner (Along bottom edge, 1px overlap prevents seam line) */}

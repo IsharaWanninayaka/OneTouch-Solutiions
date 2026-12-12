@@ -52,8 +52,8 @@ export function PageHero({
   };
 
   return (
-    <div className="w-full relative bg-white pl-4 sm:pl-6 md:pl-8 lg:pl-10 pt-3 sm:pt-4 md:pt-4 pb-3 sm:pb-4 md:pb-6">
-      <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 bg-slate-950 text-white overflow-hidden rounded-tl-[32px] sm:rounded-tl-[40px] md:rounded-tl-[48px] rounded-bl-[32px] sm:rounded-bl-[40px] md:rounded-bl-[48px]">
+    <div className="w-full relative bg-white pl-2.5 sm:pl-6 md:pl-8 lg:pl-10 pt-2.5 sm:pt-4 md:pt-4 pb-2.5 sm:pb-4 md:pb-6">
+      <section className="relative pt-24 pb-14 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20 bg-slate-950 text-white overflow-hidden rounded-tl-[26px] sm:rounded-tl-[40px] md:rounded-tl-[48px] rounded-bl-[26px] sm:rounded-bl-[40px] md:rounded-bl-[48px]">
         {/* Background Silk Wave Image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-65 pointer-events-none"
@@ -85,7 +85,7 @@ export function PageHero({
                 <span className="text-sky-300 font-semibold">{breadcrumb}</span>
               </nav>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-semibold tracking-[-0.03em] leading-[1.14] mb-4 text-white max-w-3xl">
+              <h1 className="text-[1.7rem] sm:text-4xl md:text-5xl lg:text-[50px] font-semibold tracking-[-0.03em] leading-[1.16] sm:leading-[1.14] mb-4 text-white max-w-3xl">
                 {title}
                 {highlight && <span className="gradient-text-animated">{highlight}</span>}
               </h1>
@@ -112,7 +112,7 @@ export function PageHero({
           <button
             type="button"
             onClick={handleScrollDown}
-            className="relative bg-white transition-colors duration-200 w-36 sm:w-44 md:w-52 h-10 sm:h-11 md:h-12 rounded-tl-[20px] md:rounded-tl-[24px] flex items-center justify-center cursor-pointer group select-none focus:outline-none"
+            className="relative bg-white transition-colors duration-200 w-32 sm:w-44 md:w-52 h-9 sm:h-11 md:h-12 rounded-tl-[18px] sm:rounded-tl-[20px] md:rounded-tl-[24px] flex items-center justify-center cursor-pointer group select-none focus:outline-none"
             title={scrollLabel}
           >
             <svg
@@ -152,8 +152,8 @@ export function NotchedPanel({ tabLabel, children, className = "", showBottomNot
     <div className={`relative bg-[#f2f6ff] rounded-[28px] overflow-hidden ${className}`}>
       {tabLabel && (
         <div className="absolute -top-[1px] inset-x-0 z-10 select-none pointer-events-none">
-          <div className="px-6 sm:px-10 lg:px-14">
-            <div className="relative inline-flex items-center h-[54px] sm:h-[68px] px-6 sm:px-9 bg-white rounded-b-[24px]">
+          <div className="px-4 sm:px-10 lg:px-14">
+            <div className="relative inline-flex items-center h-[48px] sm:h-[68px] px-5 sm:px-9 bg-white rounded-b-[20px] sm:rounded-b-[24px]">
               <span className="text-blue-600 font-semibold text-xs sm:text-sm tracking-wide">
                 {tabLabel}
               </span>
@@ -175,7 +175,7 @@ export function NotchedPanel({ tabLabel, children, className = "", showBottomNot
         </div>
       )}
 
-      <div className={`relative z-10 px-6 sm:px-10 lg:px-14 ${tabLabel ? "pt-20 sm:pt-24" : "pt-10 sm:pt-12"} pb-10 sm:pb-14`}>
+      <div className={`relative z-10 px-4 sm:px-10 lg:px-14 ${tabLabel ? "pt-16 sm:pt-24" : "pt-8 sm:pt-12"} pb-8 sm:pb-14`}>
         {children}
       </div>
     </div>
@@ -274,7 +274,7 @@ export function BlueNotchCard({ notchLabel, children, className = "" }) {
         </div>
       )}
 
-      <div className="relative z-10 p-6 sm:p-10 md:p-12 pt-20 sm:pt-24">
+      <div className="relative z-10 px-5 pb-6 sm:px-10 sm:pb-10 md:px-12 md:pb-12 pt-20 sm:pt-24">
         {children}
       </div>
     </div>

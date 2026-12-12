@@ -20,9 +20,14 @@ const ENABLE_SNOW = true;
 // Code-split secondary routes to keep initial bundle lean and fast
 const GetQuote = lazy(() => import('./pages/GetQuote'))
 const MoreAbout = lazy(() => import('./pages/MoreAbout'))
+const Careers = lazy(() => import('./pages/Careers'))
+const Products = lazy(() => import('./pages/Products'))
 const StartProject = lazy(() => import('./pages/StartProject'))
-const ViewOurWork = lazy(() => import('./pages/ViewOurWork'))
+const Insights = lazy(() => import('./pages/Insights'))
+const InsightDetail = lazy(() => import('./pages/InsightDetail'))
 const PrivacyPolicy = lazy(() => import('./pages/Privacy&Policy'))
+const SecurityPolicy = lazy(() => import('./pages/SecurityPolicy'))
+const LegalPolicy = lazy(() => import('./pages/LegalPolicy'))
 const TermsOfService = lazy(() => import('./pages/TearmsOfService'))
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'))
 
@@ -139,6 +144,25 @@ function AppLayout({ isLoading }) {
               }
             />
 
+            {/* Careers */}
+            <Route
+              path="/careers"
+              element={
+                <>
+                  <SEO
+                    title="Careers | OneTouch Solutions"
+                    description="Explore open software engineering, mobile development, IoT hardware, and UI/UX design roles at OneTouch Solutions."
+                    path="/careers"
+                  />
+                  <Careers />
+                </>
+              }
+            />
+
+            {/* Products */}
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:slug" element={<Products />} />
+
             {/* Start a Project */}
             <Route
               path="/start-project"
@@ -154,20 +178,26 @@ function AppLayout({ isLoading }) {
               }
             />
 
-            {/* Our Work */}
+            {/* Insights */}
             <Route
-              path="/our-work"
+              path="/insights"
               element={
                 <>
                   <SEO
-                    title="Our Work & Projects | OneTouch Solutions"
-                    description="Explore projects and digital solutions developed by OneTouch Solutions."
-                    path="/our-work"
+                    title="Insights | OneTouch Solutions"
+                    description="Explore engineering insights, architectural guides, and technology articles across AI & ML, Software Engineering, IoT, and Digital Transformation."
+                    path="/insights"
                   />
-                  <ViewOurWork />
+                  <Insights />
                 </>
               }
             />
+
+            {/* Insight Article Detail */}
+            <Route path="/insights/:slug" element={<InsightDetail />} />
+
+            {/* Legacy Our Work Redirect */}
+            <Route path="/our-work" element={<Navigate to="/insights" replace />} />
 
             {/* Privacy Policy */}
             <Route
@@ -180,6 +210,21 @@ function AppLayout({ isLoading }) {
                     path="/privacy-policy"
                   />
                   <PrivacyPolicy />
+                </>
+              }
+            />
+
+            {/* Security Policy */}
+            <Route
+              path="/security-policy"
+              element={
+                <>
+                  <SEO
+                    title="Security Policy | OneTouch Solutions"
+                    description="Learn about OneTouch Solutions security standards, encryption practices, infrastructure hardening, and vulnerability disclosure."
+                    path="/security-policy"
+                  />
+                  <SecurityPolicy />
                 </>
               }
             />
@@ -210,6 +255,21 @@ function AppLayout({ isLoading }) {
                     path="/cookie-policy"
                   />
                   <CookiePolicy />
+                </>
+              }
+            />
+
+            {/* Legal Policy */}
+            <Route
+              path="/legal-policy"
+              element={
+                <>
+                  <SEO
+                    title="Legal Policy | OneTouch Solutions"
+                    description="Review the OneTouch Solutions corporate legal notice, intellectual property, and compliance policy."
+                    path="/legal-policy"
+                  />
+                  <LegalPolicy />
                 </>
               }
             />

@@ -66,25 +66,24 @@ const menuLinks = [
   { label: "Home", path: "/" },
   { label: "Company", path: "/more-about" },
   { label: "Services", path: "#services" },
-  { label: "Careers", path: "/our-work" },
-  { label: "Insights & Blog", path: "/our-work" },
+  { label: "Careers", path: "/careers" },
+  { label: "Insights & Blog", path: "/insights" },
 ];
 
 const legalLinks = [
   { label: "Privacy Policy", path: "/privacy-policy" },
-  { label: "Security Policy", path: "/privacy-policy" },
+  { label: "Security Policy", path: "/security-policy" },
   { label: "Terms of Service", path: "/terms-of-service" },
-  { label: "Legal Policy", path: "/cookie-policy" },
-  { label: "Admin Sign In", path: "/start-project" },
+  { label: "Legal Policy", path: "/legal-policy" },
 ];
 
 const productLinks = [
-  { label: "OneTouch Cloud", path: "/our-work" },
-  { label: "Microfinance Portal", path: "#services" },
-  { label: "OneTouch Notify SMS", path: "#services" },
-  { label: "Pawning Management", path: "/our-work" },
-  { label: "HRM System", path: "/our-work" },
-  { label: "CRM Platform", path: "#services" },
+  { label: "OneTouch Cloud", path: "/products/onetouch-cloud" },
+  { label: "Microfinance Portal", path: "/products/microfinance-portal" },
+  { label: "OneTouch Notify SMS", path: "/products/onetouch-notify-sms" },
+  { label: "Pawning Management", path: "/products/pawning-management" },
+  { label: "HRM System", path: "/products/hrm-system" },
+  { label: "CRM Platform", path: "/products/crm-platform" },
 ];
 
 const Footer = () => {
@@ -122,7 +121,7 @@ const Footer = () => {
   );
 
   return (
-    <footer className="w-full text-slate-300 relative select-none bg-white pl-3 sm:pl-5 md:pl-7 lg:pl-8 pr-0 pt-2 sm:pt-3 md:pt-4 pb-3 sm:pb-5">
+    <footer className="w-full text-slate-300 relative select-none bg-white pl-2.5 sm:pl-5 md:pl-7 lg:pl-8 pr-0 pt-2 sm:pt-3 md:pt-4 pb-2.5 sm:pb-5">
       <div className="relative w-full">
         {/* Framed footer card (overflow-hidden only clips the dark card, gradients, and watermark) */}
         <div
@@ -154,7 +153,7 @@ const Footer = () => {
 
 
         {/* Main footer content */}
-        <div className="container px-5 sm:px-8 md:px-10 mx-auto pt-16 sm:pt-20 lg:pt-24 pb-24 sm:pb-12 md:pb-10 relative z-10">
+        <div className="container px-5 sm:px-8 md:px-10 mx-auto pt-12 sm:pt-20 lg:pt-24 pb-24 sm:pb-16 md:pb-12 relative z-10">
           {/* Top grid: brand + 3 menu columns */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-slate-800/80">
             {/* Left: headline, text, socials */}
@@ -170,14 +169,14 @@ const Footer = () => {
                 digital products engineered to perform.
               </p>
 
-                <div className="flex items-center gap-6 sm:gap-7 pt-2">
+                <div className="flex items-center gap-4 sm:gap-6 pt-2 flex-wrap">
                   {socials.map((s) => (
                     <a
                       key={s.label}
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sky-400 hover:text-white transition-all duration-300 hover:scale-125 hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.9)]"
+                      className="min-w-[40px] min-h-[40px] flex items-center justify-center text-sky-400 hover:text-white transition-all duration-300 hover:scale-125 hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.9)]"
                       aria-label={s.label}
                     >
                       <i className={`${s.icon} ${s.size}`}></i>
@@ -212,7 +211,7 @@ const Footer = () => {
             </div>
 
             {/* Bottom line */}
-            <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 relative z-20 pr-0 sm:pr-80">
+            <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400 relative z-20 pr-0 sm:pr-64 md:pr-80">
               <p>© {new Date().getFullYear()} OneTouch Solutions. All rights reserved.</p>
               <div className="flex items-center gap-6">
 
@@ -260,7 +259,7 @@ const Footer = () => {
           className="absolute -bottom-[2px] -right-[2px] z-30 select-none pointer-events-auto"
         >
           <div
-            className="h-[70px] sm:h-[76px] md:h-[80px] relative rounded-tl-[28px] sm:rounded-tl-[32px] flex items-center px-6 sm:px-8 md:px-10"
+            className="h-[64px] sm:h-[76px] md:h-[80px] relative rounded-tl-[24px] sm:rounded-tl-[32px] flex items-center px-5 sm:px-8 md:px-10"
             style={{ backgroundColor: "#ffffff" }}
           >
             {/* Inverted fillet at the bottom-left where notch meets the card bottom edge */}
@@ -287,7 +286,7 @@ const Footer = () => {
               <img
                 src="/images/new-log_linkedin.png"
                 alt="OneTouch Solutions"
-                className="h-14 sm:h-16 md:h-[68px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-11 sm:h-16 md:h-[68px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = "/images/onetouch-logo-transparent.png";

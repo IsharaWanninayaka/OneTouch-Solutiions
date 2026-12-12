@@ -293,7 +293,7 @@ function About() {
   ];
 
   return (
-    <section id="about" ref={sectionRef} className="py-20 md:py-28 bg-white text-slate-900 relative">
+    <section id="about" ref={sectionRef} className="py-14 sm:py-20 md:py-28 bg-white text-slate-900 relative">
       {/* Premium silhouette: two inverted-corner pockets (774 x 699 grid) */}
       <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
         <defs>
@@ -311,7 +311,7 @@ function About() {
 
           {/* LEFT COLUMN: STICKY SHAPED IMAGE */}
           <div className="lg:col-span-6 lg:sticky lg:top-28 lg:self-start z-10">
-            <div className="relative w-full max-w-xl mx-auto lg:max-w-none pr-4 pb-4">
+            <div className="relative w-full max-w-xl mx-auto lg:max-w-none pr-3 pb-3 sm:pr-4 sm:pb-4">
               <div
                 className="relative w-full"
                 style={{ aspectRatio: "774 / 699" }}
@@ -321,7 +321,7 @@ function About() {
                   viewBox="0 0 774 699"
                   preserveAspectRatio="none"
                   className={`absolute inset-0 w-full h-full overflow-visible pointer-events-none z-0 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${isLineVisible
-                      ? "translate-x-4 translate-y-4 opacity-100"
+                      ? "translate-x-2.5 translate-y-2.5 sm:translate-x-4 sm:translate-y-4 opacity-100"
                       : "translate-x-0 translate-y-0 opacity-0"
                     }`}
                   aria-hidden="true"
@@ -338,9 +338,8 @@ function About() {
 
                 {/* Pure Typing Text in Top-Left Pocket (Layered BEHIND the Photo) */}
                 <div
-                  className="absolute z-0 pointer-events-none flex items-center select-none"
+                  className="absolute z-0 pointer-events-none flex items-center select-none left-0 sm:-left-[4%] lg:-left-[6%]"
                   style={{
-                    left: "-6%",
                     top: "3.5%",
                     height: "12%",
                   }}
@@ -418,10 +417,10 @@ function About() {
 
             {/* Top Bold Headline */}
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[48px] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-5">
-                <span className="mr-3 sm:mr-4">WE</span>ENGINEER <br />
+              <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[48px] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-4 sm:mb-5">
+                <span className="mr-2 sm:mr-4">WE</span>ENGINEER <br />
                 INTELLIGENT <br />
-                <span className="mr-3 sm:mr-4">ENTERPRISE</span>SYSTEMS.
+                <span className="mr-2 sm:mr-4">ENTERPRISE</span>SYSTEMS.
               </h2>
 
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
@@ -461,7 +460,7 @@ function About() {
                 {principles.map((item, idx) => (
                   <div
                     key={idx}
-                    className="group py-5 sm:py-6 transition-all duration-300 hover:bg-slate-50/80 -mx-3 sm:-mx-4 px-3 sm:px-4 rounded-xl flex items-start gap-3.5 sm:gap-5 cursor-default"
+                    className="group py-5 sm:py-6 transition-all duration-300 hover:bg-slate-50/80 -mx-2 sm:-mx-4 px-2 sm:px-4 rounded-xl flex items-start gap-3.5 sm:gap-5 cursor-default"
                   >
                     {/* Monospace Step Number */}
                     <div className="pt-0.5">
@@ -515,11 +514,11 @@ function About() {
             </div>
 
             {/* Key Stats Bar - Minimalist Open Layout with Smooth Counting & Black Typography */}
-            <div ref={statsRef} className="pt-6 pb-2">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-left">
+            <div ref={statsRef} className="pt-4 sm:pt-6 pb-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 text-left">
                 {stats.map((stat, idx) => (
                   <div key={idx} className="flex flex-col">
-                    <span className="text-3xl sm:text-4xl lg:text-[44px] font-black text-slate-950 tracking-tight leading-none mb-1.5 font-sans">
+                    <span className="text-2xl sm:text-4xl lg:text-[44px] font-black text-slate-950 tracking-tight leading-none mb-1.5 font-sans">
                       <CountUpNumber
                         end={stat.value}
                         decimals={stat.decimals || 0}
@@ -536,10 +535,10 @@ function About() {
             </div>
 
             {/* Action Buttons */}
-            <div ref={triggerRef} className="pt-2 flex flex-wrap items-center gap-4">
+            <div ref={triggerRef} className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 onClick={() => navigate("/start-project")}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 shadow-md shadow-blue-600/20 hover:shadow-lg hover:shadow-blue-600/30 active:scale-95 flex items-center gap-2"
+                className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-700 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 shadow-md shadow-blue-600/20 hover:shadow-lg hover:shadow-blue-600/30 active:scale-95 flex items-center gap-2"
               >
                 <span>Start a Project</span>
                 <i className="fas fa-arrow-right text-xs"></i>
@@ -547,7 +546,7 @@ function About() {
 
               <button
                 onClick={() => navigate("/more-about")}
-                className="bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 hover:border-slate-400 px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 shadow-sm active:scale-95"
+                className="w-full sm:w-auto justify-center bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 hover:border-slate-400 px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 shadow-sm active:scale-95"
               >
                 Learn More About Us
               </button>
