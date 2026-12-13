@@ -161,6 +161,7 @@ function Services2() {
   const navigate = useNavigate();
   const [page, setPage] = useState(0);
   const [isSplineInView, setIsSplineInView] = useState(false);
+  const [isSceneLoaded, setIsSceneLoaded] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
   const [splineReady, setSplineReady] = useState(() =>
     typeof window !== "undefined" && Boolean(window.customElements?.get("spline-viewer"))
@@ -217,7 +218,7 @@ function Services2() {
       observer.observe(node);
     }
 
-    const idleTimer = setTimeout(loadScript, 700);
+    const idleTimer = setTimeout(loadScript, 50);
 
     return () => {
       cancelled = true;
@@ -268,6 +269,26 @@ function Services2() {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
+  // Listen for Spline scene 'load-complete' so the 3D robot fades in smoothly without popping
+  useEffect(() => {
+    if (!splineReady) return;
+    const viewer = splineRef.current;
+    if (!viewer) return;
+
+    const onLoaded = () => setIsSceneLoaded(true);
+    viewer.addEventListener("load-complete", onLoaded);
+    viewer.addEventListener("load", onLoaded);
+
+    // Safety fallback in case load-complete fired before listener attached
+    const fallbackTimer = setTimeout(() => setIsSceneLoaded(true), 2500);
+
+    return () => {
+      viewer.removeEventListener("load-complete", onLoaded);
+      viewer.removeEventListener("load", onLoaded);
+      clearTimeout(fallbackTimer);
+    };
+  }, [splineReady]);
 
   // 100% Complete Watermark Elimination: MutationObserver + ShadowRoot style injection + Element deletion
   useEffect(() => {
@@ -506,14 +527,22 @@ function Services2() {
                 }`}
                 style={{ touchAction: "pan-y" }}
               >
+                {/* Subtle ambient glow placeholder while 3D robot initializes */}
+                <div
+                  className={`absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full bg-gradient-to-tr from-blue-400/20 via-indigo-400/15 to-sky-300/20 blur-2xl pointer-events-none transition-opacity duration-700 ${
+                    isSceneLoaded ? "opacity-0" : "opacity-100 animate-pulse"
+                  }`}
+                  aria-hidden="true"
+                />
+
                 {/* 3D Model wrapper with radial feather mask + multiply blend so light/white scene backgrounds dissolve into #f2f6ff */}
                 <div
-                  className={`w-full h-full flex items-center justify-center transition-opacity duration-300 ease-out ${
-                    isSplineInView
+                  className={`w-full h-full flex items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isSplineInView && isSceneLoaded
                       ? isScrolling
-                        ? "opacity-100 pointer-events-none"
-                        : "opacity-100 cursor-grab active:cursor-grabbing"
-                      : "opacity-0 pointer-events-none"
+                        ? "opacity-100 scale-100 pointer-events-none"
+                        : "opacity-100 scale-100 cursor-grab active:cursor-grabbing"
+                      : "opacity-0 scale-[0.96] pointer-events-none"
                   }`}
                   style={{
                     mixBlendMode: "multiply",

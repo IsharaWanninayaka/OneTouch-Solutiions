@@ -1,138 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-
-// 10 Curated Reviews with Spaced Constellation Coordinates
-const reviewsData = [
-  {
-    id: 0,
-    name: "Ravindu Jay",
-    role: "Founder, JayCorp Digital",
-    image: "/images/ravindu%20.png",
-    fallbackInitials: "RJ",
-    avatarBg: "from-blue-500 to-indigo-600",
-    rating: 5,
-    date: "2 weeks ago",
-    quote:
-      "We hired OneTouch Solutions to rebuild our company website and online booking flow. Communication was straightforward from day one, and they delivered on time without any hidden surprises. Really happy with how fast the site loads now.",
-    pos: { left: "1%", top: "12%", size: "w-12 h-12", delay: "0s", parallax: 0.25 },
-  },
-  {
-    id: 1,
-    name: "Nimesh.M",
-    role: "Operations Manager, LankaTrade",
-    image: "/images/Nimesh%20M.png",
-    fallbackInitials: "NM",
-    avatarBg: "from-sky-500 to-cyan-600",
-    rating: 5,
-    date: "3 weeks ago",
-    quote:
-      "They built a custom inventory and billing system to replace all the spreadsheets we used to manage manually. Took our staff a couple of weeks to adjust, and their team walked us through every step patiently. Solid work.",
-    pos: { left: "18%", top: "25%", size: "w-14 h-14", delay: "1.2s", parallax: -0.2 },
-  },
-  {
-    id: 2,
-    name: "Malshi Wijesekara",
-    role: "Co-Owner, Aura Retail",
-    image: "/images/malshi.jpeg",
-    fallbackInitials: "MW",
-    avatarBg: "from-purple-500 to-indigo-600",
-    rating: 5,
-    date: "1 month ago",
-    quote:
-      "Very reliable team to work with. We needed an order portal and mobile app for our customers, and they actually listened to our feedback during each check-in. Even after launch, small tweaks are handled quickly.",
-    pos: { left: "1%", top: "58%", size: "w-11 h-11", delay: "2.4s", parallax: 0.18 },
-  },
-  {
-    id: 3,
-    name: "Namal Sadun",
-    role: "Director, Ceylon Transit",
-    image: "/images/Namal%20Sadun.png",
-    fallbackInitials: "NS",
-    avatarBg: "from-emerald-500 to-teal-700",
-    rating: 5,
-    date: "1 month ago",
-    quote:
-      "Good experience overall. They handled both our Android app and backend API setup cleanly. Whenever we asked for adjustments to the admin dashboard layout, the developers understood what we needed right away.",
-    pos: { left: "19%", top: "45%", size: "w-7 h-7", delay: "1.8s", parallax: -0.15 },
-  },
-  {
-    id: 4,
-    name: "Viraj",
-    role: "Engineering Lead, SmartWarehouse",
-    image: "/images/Viraj.jpeg",
-    fallbackInitials: "V",
-    avatarBg: "from-indigo-500 to-blue-700",
-    rating: 5,
-    date: "2 months ago",
-    quote:
-      "Worked with OneTouch on an IoT sensor dashboard for our storage units. Getting reliable live readings without dropouts was our biggest headache before, and their engineers sorted it out cleanly.",
-    pos: { left: "10%", top: "82%", size: "w-10 h-10", delay: "0.6s", parallax: 0.22 },
-  },
-  {
-    id: 5,
-    name: "Salvic C",
-    role: "Product Lead, FreshCart",
-    image: "/images/Salvic%20C.jpeg",
-    fallbackInitials: "SC",
-    avatarBg: "from-teal-500 to-emerald-700",
-    rating: 5,
-    date: "2 months ago",
-    quote:
-      "Great attention to detail on UI and speed. Our old web app felt clunky on mobile phones, and after their redesign customers complete checkout much faster. Definitely worth the investment.",
-    pos: { right: "1%", top: "14%", size: "w-14 h-14", delay: "0.9s", parallax: -0.25 },
-  },
-  {
-    id: 6,
-    name: "J Dissanayaka",
-    role: "Managing Partner, JD Associates",
-    image: "/images/J%20Dissanayaka.png",
-    fallbackInitials: "JD",
-    avatarBg: "from-amber-500 to-rose-600",
-    rating: 5,
-    date: "3 months ago",
-    quote:
-      "Professional and easy to reach when you need help. They migrated our legacy client records onto a cloud web platform with zero data loss and explained every technical choice in plain terms.",
-    pos: { right: "19%", top: "28%", size: "w-7 h-7", delay: "2.1s", parallax: 0.16 },
-  },
-  {
-    id: 7,
-    name: "Naveed H",
-    role: "Owner, MetroMart Group",
-    image: "/images/Naveed%20H.jpeg",
-    fallbackInitials: "NH",
-    avatarBg: "from-sky-500 to-indigo-700",
-    rating: 5,
-    date: "3 months ago",
-    quote:
-      "Partnered with them for a multi-branch POS and daily reporting tool. Everything stays in sync across our outlets, and having automated evening summaries saves me at least an hour every day.",
-    pos: { right: "1%", top: "52%", size: "w-12 h-12", delay: "1.5s", parallax: -0.18 },
-  },
-  {
-    id: 8,
-    name: "Dananjaya N",
-    role: "Founder, QuickDrop Logistics",
-    image: "/images/Dananjaya.jpeg",
-    fallbackInitials: "DN",
-    avatarBg: "from-rose-500 to-pink-700",
-    rating: 5,
-    date: "4 months ago",
-    quote:
-      "Fair pricing and clean development work. They built our rider tracking app and integrated SMS alerts properly. Would gladly recommend them if you want a dependable team that actually delivers.",
-    pos: { right: "19%", top: "60%", size: "w-8 h-8", delay: "2.7s" },
-  },
-  {
-    id: 9,
-    name: "Tharaka Nuwan",
-    role: "IT Coordinator, Crestline Holdings",
-    image: "/images/Tharaka%20Nuwan.png",
-    fallbackInitials: "TN",
-    avatarBg: "from-violet-500 to-indigo-800",
-    rating: 5,
-    date: "5 months ago",
-    quote:
-      "Had a smooth experience building our custom ERP module with OneTouch Solutions. They stuck to the agreed schedule, tested everything thoroughly before going live, and didn't disappear after handover.",
-    pos: { right: "10%", top: "82%", size: "w-10 h-10", delay: "1.8s", parallax: -0.2 },
-  },
-];
+import { getDisplayReviews, REVIEWS_UPDATED_EVENT } from "../data/reviewsStore";
 
 function ReviewAvatar({ review, imgClassName = "w-full h-full object-cover", textClassName = "text-xs" }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -163,14 +30,17 @@ function ReviewAvatar({ review, imgClassName = "w-full h-full object-cover", tex
   );
 }
 
-// 5 Golden Stars with Micro-Animation
-function StarRating() {
+// Golden Stars with Micro-Animation
+function StarRating({ rating = 5 }) {
+  const count = Math.min(5, Math.max(1, Number(rating) || 5));
   return (
-    <div className="flex items-center justify-center space-x-1 mt-2" aria-label="5 out of 5 stars">
+    <div className="flex items-center justify-center space-x-1 mt-2" aria-label={`${count} out of 5 stars`}>
       {[...Array(5)].map((_, i) => (
         <svg
           key={i}
-          className="w-3.5 h-3.5 text-amber-400 fill-current drop-shadow-[0_1px_3px_rgba(251,191,36,0.3)] transition-transform duration-200 hover:scale-125"
+          className={`w-3.5 h-3.5 ${
+            i < count ? "text-amber-400" : "text-slate-200"
+          } fill-current drop-shadow-[0_1px_3px_rgba(251,191,36,0.3)] transition-transform duration-200 hover:scale-125`}
           viewBox="0 0 20 20"
         >
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -181,9 +51,25 @@ function StarRating() {
 }
 
 function GoogleReviews() {
+  const [reviewsData, setReviewsData] = useState(() => getDisplayReviews());
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+
+  // Sync top-10 reviews whenever a new client review is submitted
+  useEffect(() => {
+    const refreshReviews = () => {
+      const next = getDisplayReviews();
+      setReviewsData(next);
+      setActiveIndex(0);
+    };
+    window.addEventListener(REVIEWS_UPDATED_EVENT, refreshReviews);
+    window.addEventListener("storage", refreshReviews);
+    return () => {
+      window.removeEventListener(REVIEWS_UPDATED_EVENT, refreshReviews);
+      window.removeEventListener("storage", refreshReviews);
+    };
+  }, []);
 
   // Real-time Scroll-Driven Bloom State (0.0 = tucked, 1.0 = blossomed in orbit)
   const [scrollBloom, setScrollBloom] = useState(0);
@@ -277,7 +163,7 @@ function GoogleReviews() {
       if (timerRef.current) clearInterval(timerRef.current);
       if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
     };
-  }, [isHovered]);
+  }, [isHovered, reviewsData.length]);
 
   const handleSelectReview = (indexOrFn) => {
     if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
@@ -528,7 +414,7 @@ function GoogleReviews() {
             </h3>
 
             {/* Golden Star Rating */}
-            <StarRating />
+            <StarRating rating={currentReview.rating} />
           </div>
 
         </div>

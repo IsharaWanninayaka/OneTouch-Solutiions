@@ -232,9 +232,17 @@ function GetQuote() {
     setIsSubmitting(true);
 
     try {
+      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+      const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE2_ID;
+      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("Email service configuration is missing in this build.");
+      }
+
       await emailjs.send(
-        process.env.REACT_APP_EMAILJS_SERVICE_ID,
-        process.env.REACT_APP_EMAILJS_TEMPLATE2_ID,
+        serviceId,
+        templateId,
         {
           name: formData.name,
           email: formData.email,
@@ -248,7 +256,7 @@ function GetQuote() {
             "ishara@onetouchsolutions.lk,namal@onetouchsolutions.lk,dinesh@onetouchsolutions.lk",
           reply_to: formData.email,
         },
-        process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+        { publicKey }
       );
 
       setShowSuccessAlert(true);
@@ -268,7 +276,8 @@ function GetQuote() {
     } catch (error) {
       console.error("Email sending failed:", error);
       setErrorMessage(
-        error.message ||
+        error?.text ||
+          error?.message ||
           "Unable to send your quote request. Please check your network connection and retry."
       );
       setShowError(true);

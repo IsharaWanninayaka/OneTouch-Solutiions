@@ -22,6 +22,7 @@ const GetQuote = lazy(() => import('./pages/GetQuote'))
 const MoreAbout = lazy(() => import('./pages/MoreAbout'))
 const Careers = lazy(() => import('./pages/Careers'))
 const Products = lazy(() => import('./pages/Products'))
+const ClientReviews = lazy(() => import('./pages/ClientReviews'))
 const StartProject = lazy(() => import('./pages/StartProject'))
 const Insights = lazy(() => import('./pages/Insights'))
 const InsightDetail = lazy(() => import('./pages/InsightDetail'))
@@ -162,6 +163,22 @@ function AppLayout({ isLoading }) {
             {/* Products */}
             <Route path="/products" element={<Products />} />
             <Route path="/products/:slug" element={<Products />} />
+
+            {/* Hidden Shareable Client Review Submission Route (not linked in navigation) */}
+            <Route
+              path="/clientreviews"
+              element={
+                <>
+                  <SEO
+                    title="Share Your Review | OneTouch Solutions"
+                    description="Submit your client review and rating for OneTouch Solutions."
+                    path="/clientreviews"
+                    noIndex={true}
+                  />
+                  <ClientReviews />
+                </>
+              }
+            />
 
             {/* Start a Project */}
             <Route
