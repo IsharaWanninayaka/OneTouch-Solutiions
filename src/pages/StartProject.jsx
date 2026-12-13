@@ -143,7 +143,11 @@ function StartProject() {
     };
 
     try {
-      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("Email service configuration is missing in this build.");
+      }
+
+      await emailjs.send(serviceId, templateId, templateParams, { publicKey });
       setShowSuccessAlert(true);
       setFormData({
         name: "",
@@ -156,7 +160,8 @@ function StartProject() {
     } catch (error) {
       console.error("Email send failed:", error);
       setErrorMessage(
-        error.message ||
+        error?.text ||
+          error?.message ||
           "Unable to send your project details. Please check your network connection and try again."
       );
       setShowError(true);

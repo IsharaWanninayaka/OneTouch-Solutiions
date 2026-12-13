@@ -6,21 +6,21 @@ function Hero({ isLoaded = true }) {
   const navigate = useNavigate();
 
   const mobileScreens = [
-    { id: 1, title: "Smart Harvester App", img: "/images/harverster%20app%202.png" },
-    { id: 2, title: "Class Management App", img: "/images/class%20app.png" },
-    { id: 3, title: "Harvester Telemetry App", img: "/images/haverster%20app%201.png" },
-    { id: 4, title: "Reuse.lk Marketplace App", img: "/images/Reuse.lk%20Marketplace%20App.png" },
-    { id: 5, title: "Smart Fence IoT App", img: "/images/smart%20fence%20app.png" },
-    { id: 6, title: "Transport Fleet App", img: "/images/transport%20app.png" }
+    { id: 1, title: "Smart Harvester App", img: "/images/hero-opt/mobile-1.webp" },
+    { id: 2, title: "Class Management App", img: "/images/hero-opt/mobile-2.webp" },
+    { id: 3, title: "Harvester Telemetry App", img: "/images/hero-opt/mobile-3.webp" },
+    { id: 4, title: "Reuse.lk Marketplace App", img: "/images/hero-opt/mobile-4.webp" },
+    { id: 5, title: "Smart Fence IoT App", img: "/images/hero-opt/mobile-5.webp" },
+    { id: 6, title: "Transport Fleet App", img: "/images/hero-opt/mobile-6.webp" }
   ];
 
   const laptopScreens = [
-    { id: 1, title: "Enterprise Web Platform", img: "/images/site.png" },
-    { id: 2, title: "Hotel Booking Website", img: "/images/hotel%20site.png" },
-    { id: 3, title: "Electro Mart E-Commerce", img: "/images/electro%20mart%20web%20site.png" },
-    { id: 4, title: "Coffee Shop Web Platform", img: "/images/coffeeshop%20web.png" },
-    { id: 5, title: "Clothin Shop Web Platform", img: "/images/clothing%20web.png" },
-    { id: 6, title: "Phamarcy Web Platform", img: "/images/phamarcytical%20mgn.png" }
+    { id: 1, title: "Enterprise Web Platform", img: "/images/hero-opt/laptop-1.webp" },
+    { id: 2, title: "Hotel Booking Website", img: "/images/hero-opt/laptop-2.webp" },
+    { id: 3, title: "Electro Mart E-Commerce", img: "/images/hero-opt/laptop-3.webp" },
+    { id: 4, title: "Coffee Shop Web Platform", img: "/images/hero-opt/laptop-4.webp" },
+    { id: 5, title: "Clothin Shop Web Platform", img: "/images/hero-opt/laptop-5.webp" },
+    { id: 6, title: "Phamarcy Web Platform", img: "/images/hero-opt/laptop-6.webp" }
   ];
 
   const [activeMobileIndex, setActiveMobileIndex] = useState(0);
@@ -164,7 +164,8 @@ function Hero({ isLoaded = true }) {
                         <img
                           src={screen.img}
                           alt={screen.title}
-                          loading={idx === 0 ? "eager" : "lazy"}
+                          loading={idx <= 1 ? "eager" : "lazy"}
+                          fetchPriority={idx === 0 ? "high" : "auto"}
                           decoding="async"
                           draggable="false"
                           onContextMenu={(e) => e.preventDefault()}
@@ -200,7 +201,8 @@ function Hero({ isLoaded = true }) {
                         <img
                           src={screen.img}
                           alt={screen.title}
-                          loading={idx === 0 ? "eager" : "lazy"}
+                          loading={idx <= 1 ? "eager" : "lazy"}
+                          fetchPriority={idx === 0 ? "high" : "auto"}
                           decoding="async"
                           draggable="false"
                           onContextMenu={(e) => e.preventDefault()}

@@ -245,9 +245,17 @@ function Contact() {
 
     setLoading(true);
     try {
+      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+      const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE1_ID;
+      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("Email service configuration is missing in this build.");
+      }
+
       await emailjs.send(
-        process.env.REACT_APP_EMAILJS_SERVICE_ID,
-        process.env.REACT_APP_EMAILJS_TEMPLATE1_ID,
+        serviceId,
+        templateId,
         {
           name: formData.name,
           contactNo: formData.contactNo,
@@ -258,7 +266,7 @@ function Contact() {
             "ishara@onetouchsolutions.lk,namal@onetouchsolutions.lk,dinesh@onetouchsolutions.lk",
           reply_to: formData.email,
         },
-        process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+        { publicKey }
       );
 
       setShowSuccessAlert(true);
@@ -273,7 +281,8 @@ function Contact() {
     } catch (error) {
       console.error("Email send failed:", error);
       setErrorMessage(
-        error.message ||
+        error?.text ||
+        error?.message ||
         "Unable to send message. Please check your network and try again."
       );
       setShowError(true);
