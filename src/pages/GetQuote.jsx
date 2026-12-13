@@ -293,7 +293,7 @@ function GetQuote() {
         scrollTarget="#page-content"
         scrollLabel="Start quote"
         rightSlot={
-          <div className="flex items-center justify-center filter drop-shadow-[0_14px_30px_rgba(37,99,235,0.28)] hover:scale-105 transition-transform duration-300">
+          <div className="flex items-center justify-center filter drop-shadow-[0_14px_30px_rgba(37,99,235,0.28)] hover:scale-105 transition-transform duration-300 scale-90 sm:scale-100">
             <RobotHead shape="rectangle" state="happy" size={140} />
           </div>
         }
@@ -481,9 +481,9 @@ function GetQuote() {
                   <button
                     type="button"
                     onClick={nextStep}
-                    className="group px-8 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center gap-2 active:scale-95"
+                    className="w-full sm:w-auto justify-center group px-8 py-3.5 sm:py-3 rounded-full text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center gap-2 active:scale-95"
                   >
-                    <span> Project Scope</span>
+                    <span>Project Scope</span>
                     <i className="fas fa-arrow-right text-xs arrow-swipe transition-transform duration-200"></i>
                   </button>
                 </div>
@@ -634,11 +634,11 @@ function GetQuote() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-5 sm:pt-6 border-t border-slate-100">
+                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-5 sm:pt-6 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={prevStep}
-                    className="px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all active:scale-95 flex items-center gap-2"
+                    className="w-full sm:w-auto justify-center px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all active:scale-95 flex items-center gap-2"
                   >
                     <i className="fas fa-arrow-left text-xs"></i>
                     <span>Back</span>
@@ -646,9 +646,9 @@ function GetQuote() {
                   <button
                     type="button"
                     onClick={nextStep}
-                    className="group px-8 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center gap-2 active:scale-95"
+                    className="w-full sm:w-auto justify-center group px-8 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center gap-2 active:scale-95"
                   >
-                    <span> Technical Details</span>
+                    <span>Technical Details</span>
                     <i className="fas fa-arrow-right text-xs arrow-swipe transition-transform duration-200"></i>
                   </button>
                 </div>
@@ -759,11 +759,11 @@ function GetQuote() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-5 sm:pt-6 border-t border-slate-100">
+                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-5 sm:pt-6 border-t border-slate-100">
                   <button
                     type="button"
                     onClick={prevStep}
-                    className="px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all active:scale-95 flex items-center gap-2"
+                    className="w-full sm:w-auto justify-center px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all active:scale-95 flex items-center gap-2"
                   >
                     <i className="fas fa-arrow-left text-xs"></i>
                     <span>Back</span>
@@ -771,7 +771,7 @@ function GetQuote() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group px-8 sm:px-9 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-xl shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center gap-2.5 active:scale-95 disabled:opacity-70"
+                    className="w-full sm:w-auto justify-center group px-8 sm:px-9 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-xl shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center gap-2.5 active:scale-95 disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <>

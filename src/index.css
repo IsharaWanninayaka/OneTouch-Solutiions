@@ -4,6 +4,15 @@
 
 * {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 img {
@@ -19,6 +28,11 @@ html {
   scroll-padding-top: 84px;
   color: #0f172a;
   background-color: #ffffff;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
 }
 
 /* Modern Gradient Utilities */
@@ -205,11 +219,17 @@ body {
 
 .bedim__img {
   width: 100%;
-  height: 380px;
+  height: 300px;
   object-fit: cover;
   border-radius: 1.5rem;
   display: block;
   transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (min-width: 640px) {
+  .bedim__img {
+    height: 380px;
+  }
 }
 
 .bedim__article:hover .bedim__img {
@@ -217,10 +237,10 @@ body {
 }
 
 .bedim__data {
-  width: calc(100% - 2.5rem);
-  max-width: 300px;
+  width: calc(100% - 1.5rem);
+  max-width: 320px;
   background-color: #ffffff;
-  padding: 1.25rem 1.5rem;
+  padding: 1.15rem 1.25rem;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   border-radius: 1rem;
   position: absolute;
@@ -233,6 +253,14 @@ body {
   z-index: 20;
 }
 
+@media (min-width: 640px) {
+  .bedim__data {
+    width: calc(100% - 2.5rem);
+    max-width: 300px;
+    padding: 1.25rem 1.5rem;
+  }
+}
+
 .bedim__description {
   display: block;
   font-size: 0.813rem;
@@ -242,11 +270,18 @@ body {
 }
 
 .bedim__title {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #0f172a;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.5rem;
   line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .bedim__title {
+    font-size: 1.2rem;
+    margin-bottom: 0.65rem;
+  }
 }
 
 .bedim__button {
@@ -264,23 +299,56 @@ body {
   color: #1d4ed8;
 }
 
-/* Bedimcode Animation Triggers */
-.bedim__article:hover .bedim__data {
-  animation: bedim-show-data 1s forwards;
-  opacity: 1;
-  transition: opacity 0.3s;
+/* On touch devices or small mobile viewports, keep card details cleanly visible without relying on hover */
+@media (hover: none), (max-width: 639px) {
+  .bedim__data {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: calc(100% - 1.5rem);
+    max-width: none;
+    margin: -2.25rem auto 0.75rem;
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .bedim__article {
+    overflow: visible;
+    animation: none !important;
+    padding-bottom: 0.1px;
+  }
+
+  .bedim__article:hover .bedim__img {
+    transform: none;
+  }
+
+  .bedim__resting-title {
+    display: none;
+  }
 }
 
-.bedim__article:hover {
-  animation: bedim-remove-overflow 2s forwards;
-}
+/* Bedimcode Animation Triggers (Desktop hover) */
+@media (hover: hover) and (min-width: 640px) {
+  .bedim__article:hover .bedim__data {
+    animation: bedim-show-data 1s forwards;
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
 
-.bedim__article:not(:hover) {
-  animation: bedim-show-overflow 2s forwards;
-}
+  .bedim__article:hover {
+    animation: bedim-remove-overflow 2s forwards;
+  }
 
-.bedim__article:not(:hover) .bedim__data {
-  animation: bedim-remove-data 0.7s forwards;
+  .bedim__article:not(:hover) {
+    animation: bedim-show-overflow 2s forwards;
+  }
+
+  .bedim__article:not(:hover) .bedim__data {
+    animation: bedim-remove-data 0.7s forwards;
+  }
 }
 
 /* Bedimcode Keyframes */
@@ -376,15 +444,22 @@ spline-viewer [class*="watermark"] {
 
 .ot-pill-input {
   width: 100%;
-  padding: 0.85rem 1.35rem;
+  padding: 0.85rem 1.25rem;
   border-radius: 9999px;
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
   color: #0f172a;
-  font-size: 0.925rem;
+  font-size: 1rem;
   outline: none;
   transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .ot-pill-input {
+    padding: 0.85rem 1.35rem;
+    font-size: 0.925rem;
+  }
 }
 
 .ot-pill-input::placeholder,
@@ -401,15 +476,22 @@ spline-viewer [class*="watermark"] {
 
 .ot-pill-textarea {
   width: 100%;
-  padding: 0.9rem 1.35rem;
+  padding: 0.9rem 1.25rem;
   border-radius: 1.5rem;
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
   color: #0f172a;
-  font-size: 0.925rem;
+  font-size: 1rem;
   outline: none;
   transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .ot-pill-textarea {
+    padding: 0.9rem 1.35rem;
+    font-size: 0.925rem;
+  }
 }
 
 .ot-pill-input.has-error,

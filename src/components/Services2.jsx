@@ -153,7 +153,7 @@ const InkWord = memo(function InkWord() {
   );
 });
 
-const PAD = "px-6 sm:px-10 lg:px-[7.5%]";
+const PAD = "px-4 sm:px-10 lg:px-[7.5%]";
 
 const SPLINE_SCRIPT_URL = "https://cdn.spline.design/@splinetool/viewer@2.0.65/build/spline-viewer.js";
 
@@ -483,12 +483,12 @@ function Services2() {
         </div>
 
         {/* Card content */}
-        <div className={`${PAD} pt-24 sm:pt-28 lg:pt-32 pb-24 sm:pb-28`}>
+        <div className={`${PAD} pt-20 sm:pt-28 lg:pt-32 pb-14 sm:pb-24 lg:pb-28`}>
 
           {/* Headline row + Spline 3D Scene */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 mb-12 lg:mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 mb-8 sm:mb-12 lg:mb-16">
             <Reveal delay={150} className="lg:col-span-7 xl:col-span-7">
-              <h2 className="max-w-[700px] text-3xl sm:text-4xl md:text-5xl lg:text-[40px] xl:text-[46px] font-normal sm:font-medium text-slate-900 leading-[1.38] sm:leading-[1.42] lg:leading-[1.44] tracking-[-0.01em]">
+              <h2 className="max-w-[700px] text-[1.65rem] sm:text-4xl md:text-5xl lg:text-[40px] xl:text-[46px] font-normal sm:font-medium text-slate-900 leading-[1.35] sm:leading-[1.42] lg:leading-[1.44] tracking-[-0.01em]">
                 At <InkWord /> Solutions, we <br className="hidden lg:block" />
                 build smart software, AI, <br className="hidden lg:block" />
                 mobile apps, and IoT systems <br className="hidden lg:block" />
@@ -501,9 +501,10 @@ function Services2() {
             <div className="lg:col-span-5 xl:col-span-5 flex justify-center items-center">
               <div
                 onWheelCapture={(e) => e.stopPropagation()}
-                className={`relative w-full h-[300px] sm:h-[350px] lg:h-[400px] flex items-center justify-center select-none ${
-                  isSplineInView && !isScrolling ? "pointer-events-auto" : "pointer-events-none"
+                className={`relative w-full h-[230px] sm:h-[320px] lg:h-[400px] flex items-center justify-center select-none pointer-events-none ${
+                  isSplineInView && !isScrolling ? "md:pointer-events-auto" : "md:pointer-events-none"
                 }`}
+                style={{ touchAction: "pan-y" }}
               >
                 {/* 3D Model wrapper with radial feather mask + multiply blend so light/white scene backgrounds dissolve into #f2f6ff */}
                 <div
@@ -558,17 +559,17 @@ function Services2() {
                 Our core services include Custom Software Development, AI Solutions, Mobile App Development, and Smart IoT & Hardware Solutions. Whether you're launching a new product, streamlining internal operations, or connecting devices to the cloud, our team delivers secure, scalable solutions tailored to your business goals. With a client-focused approach and a commitment to quality, we help organizations turn ideas into working products.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   onClick={() => navigate("/start-project")}
-                  className="bg-blue-600 text-white hover:bg-blue-700 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2 shadow-sm hover:shadow active:scale-95"
+                  className="w-full sm:w-auto justify-center bg-blue-600 text-white hover:bg-blue-700 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2 shadow-sm hover:shadow active:scale-95"
                 >
                   Get Started <i className="fas fa-arrow-right text-[11px]"></i>
                 </button>
 
                 <button
                   onClick={() => navigate("/more-about")}
-                  className="bg-white border border-blue-600/40 text-slate-900 hover:bg-blue-50 hover:border-blue-600 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm"
+                  className="w-full sm:w-auto justify-center bg-white border border-blue-600/40 text-slate-900 hover:bg-blue-50 hover:border-blue-600 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm"
                 >
                   How It Works
                 </button>
@@ -578,7 +579,7 @@ function Services2() {
             {/* Rotating features: 2 visible at a time, aligned under the paragraph, automated transition */}
             <Reveal
               delay={150}
-              className="lg:col-start-4 lg:col-end-13 mt-16 lg:mt-24"
+              className="lg:col-start-4 lg:col-end-13 mt-10 sm:mt-16 lg:mt-24"
             >
               <style>{`@keyframes aboutFill { from { width: 0%; } to { width: 100%; } }`}</style>
 
@@ -590,7 +591,7 @@ function Services2() {
                     <div
                       key={pi}
                       aria-hidden={!active}
-                      className={`col-start-1 row-start-1 grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-12 ${active ? "" : "pointer-events-none"
+                      className={`col-start-1 row-start-1 grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-20 gap-y-8 sm:gap-y-12 ${active ? "" : "pointer-events-none"
                         }`}
                     >
                       {pair.map((item, i) => (

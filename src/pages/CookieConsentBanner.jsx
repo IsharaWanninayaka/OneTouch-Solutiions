@@ -25,7 +25,7 @@ function CookieConsent() {
   if (!showBanner) return null;
 
   return (
-    <div className="fixed z-50 bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md p-6 rounded-2xl bg-slate-900/95 border border-slate-800 backdrop-blur-xl shadow-2xl text-white">
+    <div className="fixed z-50 bottom-4 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 md:left-auto md:right-6 md:max-w-md p-4 sm:p-6 rounded-2xl bg-slate-900/95 border border-slate-800 backdrop-blur-xl shadow-2xl text-white">
       <div className="flex items-center gap-2 text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
         <i className="fas fa-cookie-bite"></i> Cookie Preferences
       </div>

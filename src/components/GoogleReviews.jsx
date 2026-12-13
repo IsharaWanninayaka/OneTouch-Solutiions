@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 const reviewsData = [
   {
     id: 0,
-    name: "Rvindu Jay",
+    name: "Ravindu Jay",
     role: "Founder, JayCorp Digital",
     image: "/images/ravindu%20.png",
     fallbackInitials: "RJ",
@@ -197,6 +197,7 @@ function GoogleReviews() {
 
   const sectionRef = useRef(null);
   const timerRef = useRef(null);
+  const transitionTimeoutRef = useRef(null);
 
   const triggerGoogleAnimation = () => {
     if (morphTimeoutRef.current) clearTimeout(morphTimeoutRef.current);
@@ -264,25 +265,27 @@ function GoogleReviews() {
     };
   }, []);
 
-  // Auto-switch to next review every 4.8 seconds if not hovered
+  // Auto-switch to next review every 5 seconds unless actively hovering a review/avatar
   useEffect(() => {
     if (isHovered) return;
 
     timerRef.current = setInterval(() => {
       handleSelectReview((prev) => (prev + 1) % reviewsData.length);
-    }, 4800);
+    }, 5000);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
+      if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
     };
-  }, [isHovered, activeIndex]);
+  }, [isHovered]);
 
   const handleSelectReview = (indexOrFn) => {
+    if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
     setIsTransitioning(true);
-    setTimeout(() => {
+    transitionTimeoutRef.current = setTimeout(() => {
       setActiveIndex(indexOrFn);
       setIsTransitioning(false);
-    }, 200);
+    }, 450);
   };
 
   const currentReview = reviewsData[activeIndex];
@@ -302,14 +305,10 @@ function GoogleReviews() {
       ref={sectionRef}
       id="reviews"
       aria-label="Customer Testimonials"
-      className="relative w-full bg-white text-slate-900 py-20 md:py-24 px-4 sm:px-6 overflow-hidden select-none border-t border-slate-100 z-10"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onTouchStart={() => setIsHovered(true)}
-      onTouchEnd={() => setIsHovered(false)}
+      className="relative w-full bg-white text-slate-900 py-14 sm:py-20 md:py-24 px-4 sm:px-6 overflow-hidden select-none border-t border-slate-100 z-10"
     >
       {/* Centered Constellation Container (Matches exact Dribbble proportions on all screens) */}
-      <div className="max-w-6xl mx-auto relative min-h-[580px] md:min-h-[620px] flex flex-col items-center justify-between px-2">
+      <div className="max-w-6xl mx-auto relative min-h-0 md:min-h-[620px] flex flex-col items-center justify-between px-1 sm:px-2">
 
         {/* TOP HEADER (Scroll-Driven Real-time Fade & Slide) */}
         <div
@@ -380,16 +379,17 @@ function GoogleReviews() {
           }}
         >
           {/* Mobile Avatar Thumbnails (only on small screens) */}
-          <div className="flex md:hidden items-center justify-center gap-2 mb-6 overflow-x-auto py-1 max-w-full no-scrollbar">
+          <div className="flex md:hidden items-center justify-start sm:justify-center gap-2.5 mb-6 px-2 overflow-x-auto py-1.5 w-full max-w-full no-scrollbar snap-x">
             {reviewsData.map((rev, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={rev.id}
                   onClick={() => handleSelectReview(idx)}
-                  className={`w-9 h-9 rounded-full flex-shrink-0 transition-all duration-300 ${isActive
+                  aria-label={`View review from ${rev.name}`}
+                  className={`w-10 h-10 rounded-full flex-shrink-0 snap-center transition-all duration-300 ${isActive
                     ? "ring-2 ring-indigo-600 scale-110 shadow-md"
-                    : "opacity-60 hover:opacity-100"
+                    : "opacity-65 hover:opacity-100"
                     }`}
                 >
                   <ReviewAvatar
@@ -434,12 +434,10 @@ function GoogleReviews() {
               <div className="w-full h-full rounded-full overflow-hidden relative">
                 <ReviewAvatar
                   review={currentReview}
-                  imgClassName={`w-full h-full object-cover object-top rounded-full transition-all duration-300 ease-out transform ${
-                    isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"
-                  }`}
-                  textClassName={`text-2xl font-extrabold transition-all duration-300 ease-out transform ${
-                    isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"
-                  }`}
+                  imgClassName={`w-full h-full object-cover object-top rounded-full transition-all duration-700 ease-in-out transform ${isTransitioning ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"
+                    }`}
+                  textClassName={`text-2xl font-extrabold transition-all duration-700 ease-in-out transform ${isTransitioning ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"
+                    }`}
                 />
               </div>
             </div>
@@ -450,8 +448,8 @@ function GoogleReviews() {
               onClick={() => triggerGoogleAnimation()}
 
               className={`absolute -bottom-1 -right-2 sm:bottom-0.5 sm:right-0 z-30 bg-white rounded-full shadow-[0_8px_25px_rgba(66,133,244,0.22)] ring-2 ring-slate-100/90 flex items-center justify-center overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${googlePhase === "spelling"
-                  ? "w-32 sm:w-36 h-9 sm:h-10 px-3.5 shadow-blue-500/25"
-                  : "w-9 h-9 sm:w-10 sm:h-10 px-0 hover:scale-115"
+                ? "w-32 sm:w-36 h-9 sm:h-10 px-3.5 shadow-blue-500/25"
+                : "w-9 h-9 sm:w-10 sm:h-10 px-0 hover:scale-115"
                 }`}
             >
               {/* 1. Letter-by-Letter "Google" Wordmark View */}
@@ -502,8 +500,10 @@ function GoogleReviews() {
 
           {/* Testimonial Quote Speech Area */}
           <div
-            className={`relative max-w-lg sm:max-w-xl mx-auto px-4 sm:px-6 text-center transition-all duration-300 ease-out transform ${isTransitioning
-              ? "opacity-0 translate-y-2"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className={`relative max-w-lg sm:max-w-xl mx-auto px-4 sm:px-6 text-center transition-all duration-700 ease-in-out transform ${isTransitioning
+              ? "opacity-0 translate-y-1.5"
               : "opacity-100 translate-y-0"
               }`}
           >
@@ -515,7 +515,7 @@ function GoogleReviews() {
             </div>
 
             {/* Quote Body */}
-            <p className="text-slate-600 text-xs sm:text-sm md:text-base font-normal leading-relaxed mb-3 px-2 sm:px-4">
+            <p className="text-slate-600 text-sm sm:text-base font-normal leading-relaxed mb-3 px-1 sm:px-4">
               {currentReview.quote}
               <span className="bg-gradient-to-br from-blue-600 to-indigo-600 bg-clip-text text-transparent text-xl sm:text-2xl font-serif font-black ml-1.5 select-none inline-block">
                 ”

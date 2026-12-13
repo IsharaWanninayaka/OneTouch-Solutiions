@@ -3,9 +3,9 @@ import React from "react";
 function Logo({ className = "", size = "normal" }) {
   // size options: "sm" (h-10/h-11), "normal" (h-14/h-[68px]), "lg" (h-16/h-24)
   const logoHeights = {
-    sm: "h-10 md:h-11",
-    normal: "h-14 sm:h-16 md:h-[68px]",
-    lg: "h-16 md:h-20 lg:h-24",
+    sm: "h-9 sm:h-10 md:h-11",
+    normal: "h-10 sm:h-14 md:h-[68px]",
+    lg: "h-14 sm:h-16 md:h-20 lg:h-24",
   };
 
   return (

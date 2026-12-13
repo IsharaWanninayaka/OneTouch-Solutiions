@@ -93,8 +93,13 @@ function Services() {
       currentAmp += (targetAmp - currentAmp) * 0.08;
 
       // Apply Zig-Zag vertical motion directly via GPU translate3d without CSS transition conflict
+      const isDesktop = window.innerWidth >= 640;
       cardRefs.current.forEach((el, index) => {
         if (!el) return;
+        if (!isDesktop) {
+          el.style.transform = "translate3d(0, 0px, 0)";
+          return;
+        }
         const isEven = index % 2 === 0;
         // Card 1 & 3 move in one direction, Card 2 & 4 move in the opposite direction
         const y = isEven ? currentOffset - 15 : -currentOffset + 15;
@@ -188,16 +193,16 @@ function Services() {
     <section
       id="services"
       ref={sectionRef}
-      className="pt-16 pb-20 md:pt-20 md:pb-24 bg-white text-slate-900 relative overflow-hidden"
+      className="pt-12 pb-14 sm:pt-16 sm:pb-20 md:pt-20 md:pb-24 bg-white text-slate-900 relative overflow-hidden"
     >
       <div className="container mx-auto px-4 md:px-8 relative z-10">
 
         {/* Section Header */}
         <div
-          className={`text-center max-w-4xl mx-auto mb-12 md:mb-16 transition-all duration-700 ease-out transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`text-center max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16 transition-all duration-700 ease-out transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-5 leading-[1.15]">
+          <h2 className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-4 sm:mb-5 leading-[1.15]">
             Comprehensive Digital{" "}
             <span
               ref={ampRef}
@@ -217,7 +222,7 @@ function Services() {
 
         {/* Dynamic Zig-Zag Scroll Parallax Cards Grid */}
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-7 pb-16 pt-6 ${isScrolling ? "scrolling-active pointer-events-none" : ""
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 md:gap-7 pb-6 sm:pb-16 pt-2 sm:pt-6 ${isScrolling ? "scrolling-active pointer-events-none" : ""
             }`}
         >
           {services.map((service, index) => {
@@ -255,7 +260,7 @@ function Services() {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-black/10 group-hover:from-slate-950/90 transition-all duration-500 pointer-events-none" />
 
                   {/* Default Resting State Title on Image (Fades out smoothly when hovered) */}
-                  <div className="absolute bottom-6 left-5 right-5 z-10 transition-all duration-400 ease-out group-hover:opacity-0 group-hover:translate-y-4 pointer-events-none">
+                  <div className="bedim__resting-title absolute bottom-6 left-5 right-5 z-10 transition-all duration-400 ease-out group-hover:opacity-0 group-hover:translate-y-4 pointer-events-none">
                     <span className="inline-block text-[11px] font-bold text-blue-400 uppercase tracking-widest mb-1 drop-shadow-sm">
                       {service.category}
                     </span>

@@ -106,10 +106,10 @@ function LearnMoreAboutUs() {
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <button
                       type="button"
-                      onClick={() => navigate("/our-work")}
+                      onClick={() => navigate("/insights")}
                       className="bg-blue-600 text-white hover:bg-blue-700 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 shadow-sm hover:shadow active:scale-95"
                     >
-                      <span>Explore Portfolio</span>
+                      <span>Explore Insights</span>
                       <i className="fas fa-arrow-right text-[11px]" />
                     </button>
                     <button
@@ -123,15 +123,15 @@ function LearnMoreAboutUs() {
                 </div>
 
                 <div className="lg:col-span-6 flex justify-center">
-                  <div className="relative w-full max-w-md rounded-[28px] overflow-hidden shadow-xl border border-blue-100 bg-white">
+                  <div className="relative w-full max-w-xl rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-xl border border-blue-100 bg-white">
                     <img
                       src="/images/iot.png"
                       alt="IoT Systems"
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-72 sm:h-80 object-cover"
+                      className="w-full aspect-[16/9] object-cover object-center block"
                     />
-                    <div className="p-6 bg-white border-t border-slate-100">
+                    <div className="p-5 sm:p-6 bg-white border-t border-slate-100">
                       <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
                         Software + Hardware Integration
                       </span>

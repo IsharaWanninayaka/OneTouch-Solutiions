@@ -48,14 +48,17 @@ const styles = `
 
   .ot-pill-input {
     width: 100%;
-    padding: 0.85rem 1.35rem;
+    padding: 0.85rem 1.25rem;
     border-radius: 9999px;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     color: #0f172a;
-    font-size: 0.925rem;
+    font-size: 1rem;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  @media (min-width: 640px) {
+    .ot-pill-input { padding: 0.85rem 1.35rem; font-size: 0.925rem; }
   }
   .ot-pill-input::placeholder { color: #94a3b8; }
   .ot-pill-input:focus {
@@ -66,14 +69,17 @@ const styles = `
 
   .ot-pill-textarea {
     width: 100%;
-    padding: 0.9rem 1.35rem;
+    padding: 0.9rem 1.25rem;
     border-radius: 1.5rem;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     color: #0f172a;
-    font-size: 0.925rem;
+    font-size: 1rem;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  @media (min-width: 640px) {
+    .ot-pill-textarea { padding: 0.9rem 1.35rem; font-size: 0.925rem; }
   }
   .ot-pill-textarea::placeholder { color: #94a3b8; }
   .ot-pill-textarea:focus {
@@ -414,7 +420,7 @@ function Contact() {
                 </div>
               </div>
 
-              <div className="relative z-10 p-6 sm:p-7 md:p-8 pt-20 sm:pt-22 md:pt-24 flex flex-col flex-grow justify-between">
+              <div className="relative z-10 p-5 sm:p-7 md:p-8 pt-16 sm:pt-22 md:pt-24 flex flex-col flex-grow justify-between">
                 <div>
                   <div className="space-y-4 sm:space-y-5">
                     <div className="flex items-start gap-3.5">
@@ -484,7 +490,7 @@ function Contact() {
               }`}
           >
             <div className="ot-panel form h-full flex flex-col bg-gradient-to-br from-white via-blue-50/20 to-white shadow-[0_20px_50px_-15px_rgba(37,99,235,0.07)]">
-              <div className="relative z-10 p-6 sm:p-7 md:p-8 flex flex-col flex-grow justify-between">
+              <div className="relative z-10 p-5 sm:p-7 md:p-8 flex flex-col flex-grow justify-between">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold mb-1 text-slate-900">Send us a direct message</h3>
                   <p className="text-slate-500 text-xs sm:text-sm mb-5 md:mb-6">
@@ -576,7 +582,7 @@ function Contact() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="group py-3 px-7 sm:px-8 text-xs sm:text-sm font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-500 disabled:opacity-70 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center justify-center gap-2.5 whitespace-nowrap active:scale-[0.98]"
+                      className="w-full sm:w-auto group py-3.5 sm:py-3 px-7 sm:px-8 text-sm font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-500 disabled:opacity-70 shadow-lg shadow-blue-600/30 hover:shadow-blue-500/40 transition-all duration-200 flex items-center justify-center gap-2.5 whitespace-nowrap active:scale-[0.98]"
                     >
                       {loading ? (
                         <>

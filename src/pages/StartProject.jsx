@@ -23,44 +23,48 @@ function StartProject() {
     {
       id: 1,
       name: "Starter",
-      price: "$150+",
-      description: "Perfect for small businesses and startups looking for a rapid digital presence.",
+      price: "$1500+",
+      description: "Ideal for growing businesses and funded startups launching a high-converting digital flagship.",
       features: [
-        "Responsive Modern Web UI",
-        "Up to 5 Pages",
-        "Basic SEO & Analytics",
-        "Contact Form & Email Setup",
-        "1 Month Technical Support",
+        "Custom Responsive Web Platform (Up to 10 Pages)",
+        "Tailored UI/UX Design & Brand System",
+        "Dynamic CMS, Lead Capture & Email Workflows",
+        "Technical SEO & Core Web Vitals Optimization",
+        "Cloud Deployment, SSL & Google Analytics",
+        "3 Months Technical Support & Maintenance",
       ],
       recommended: false,
     },
     {
       id: 2,
       name: "Business",
-      price: "$800+",
-      description: "Ideal for growing enterprises needing scalable custom applications.",
+      price: "$8000+",
+      description: "Built for scaling organizations requiring custom full-stack software, portals, and integrations.",
       features: [
-        "Custom Full-Stack Web App",
-        "Admin Analytics Dashboard",
-        "Database Architecture",
-        "REST API Development",
-        "3 Months Technical Support",
-        "Performance Optimization",
+        "Custom Full-Stack Web Application & REST/GraphQL APIs",
+        "Role-Based Admin Portal & Live Analytics Dashboard",
+        "Scalable Cloud Database & Microservice Architecture",
+        "Payment Gateway, CRM & Third-Party Integrations",
+        "Automated CI/CD Pipeline & Security Hardening",
+        "6 Months Priority Technical Support & SLA",
       ],
       recommended: true,
     },
     {
       id: 3,
       name: "Enterprise + IoT",
-      price: "$1200+",
-      description: "For large-scale platforms & hardware-integrated systems.",
+      price: "$10800+",
+      originalPrice: "$12000+",
+      discountBadge: "Christmas 10% OFF",
+      isChristmasOffer: true,
+      description: "Complete multi-platform software, AI automation, and connected IoT hardware ecosystems.",
       features: [
-        "Full-Stack Web & Mobile App",
-        "IoT / Hardware Integration",
-        "Cloud Deployment (AWS)",
-        "Enterprise Security SLA",
-        "6 Months Dedicated Support",
-        "Dedicated Solution Architect",
+        "Full-Stack Web, iOS & Android App Ecosystem",
+        "Custom IoT Firmware, Sensors & MQTT Telemetry",
+        "High-Availability AWS / Multi-Region Cloud",
+        "Enterprise Zero-Trust Security & 99.9% Uptime SLA",
+        "Dedicated Solution Architect & In-House Squad",
+        "12 Months 24/7 Dedicated Support & Monitoring",
       ],
       recommended: false,
     },
@@ -203,7 +207,7 @@ function StartProject() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-7 max-w-6xl mx-auto pt-3">
                 {packages.map((pkg) => {
                   const isSelected = selectedPackage === pkg.id;
                   return (
@@ -212,6 +216,8 @@ function StartProject() {
                       className={`relative rounded-[28px] p-7 sm:p-8 bg-white transition-all duration-300 flex flex-col justify-between ${
                         isSelected
                           ? "border-2 border-blue-600 ring-4 ring-blue-500/15 shadow-xl shadow-blue-600/10"
+                          : pkg.isChristmasOffer
+                          ? "border-2 border-rose-400/80 shadow-lg shadow-rose-500/10 hover:border-rose-500"
                           : pkg.recommended
                           ? "border-2 border-blue-500/80 shadow-lg shadow-blue-600/10"
                           : "border border-slate-200/90 hover:border-blue-300 hover:shadow-lg"
@@ -223,9 +229,124 @@ function StartProject() {
                         </span>
                       )}
 
+                      {pkg.isChristmasOffer && (
+                        <>
+                          {/* Top Festive 10% OFF Pill */}
+                          <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-red-600 via-rose-600 to-red-500 text-white shadow-md shadow-rose-500/30 uppercase tracking-wider whitespace-nowrap flex items-center gap-1.5">
+                            <i className="fas fa-gift text-[10px]" />
+                            <span>{pkg.discountBadge}</span>
+                          </span>
+
+                          {/* Creative Santa Hat perched on the top-right corner with realistic sway */}
+                          <style>{`
+                            @keyframes santaHatSway {
+                              0%, 100% { transform: rotate(12deg) translateY(0px); }
+                              50% { transform: rotate(16deg) translateY(-3px); }
+                            }
+                            @keyframes pomPomSwing {
+                              0%, 100% { transform: rotate(0deg); }
+                              50% { transform: rotate(7deg); }
+                            }
+                            .santa-hat-float {
+                              animation: santaHatSway 3.6s ease-in-out infinite;
+                              transform-origin: 45% 80%;
+                            }
+                            .santa-pom-swing {
+                              animation: pomPomSwing 3.6s ease-in-out infinite;
+                              transform-origin: 42px 18px;
+                            }
+                            @media (prefers-reduced-motion: reduce) {
+                              .santa-hat-float, .santa-pom-swing { animation: none; }
+                            }
+                          `}</style>
+
+                          <svg
+                            className="santa-hat-float absolute -top-10 right-1 sm:-top-12 sm:-right-4 w-20 h-20 sm:w-24 sm:h-24 pointer-events-none select-none drop-shadow-[0_10px_16px_rgba(15,23,42,0.18)] z-20"
+                            viewBox="0 0 80 80"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <linearGradient id="santaVelvet" x1="16" y1="14" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stopColor="#ef4444" />
+                                <stop offset="55%" stopColor="#dc2626" />
+                                <stop offset="100%" stopColor="#991b1b" />
+                              </linearGradient>
+                              <linearGradient id="santaFur" x1="10" y1="44" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stopColor="#ffffff" />
+                                <stop offset="100%" stopColor="#f1f5f9" />
+                              </linearGradient>
+                            </defs>
+
+                            {/* Main Velvet Hat Body */}
+                            <path
+                              d="M15 49 C17 22, 37 10, 60 20 C52 25, 50 35, 53 47 Z"
+                              fill="url(#santaVelvet)"
+                            />
+                            {/* Soft Fabric Crease Highlight */}
+                            <path
+                              d="M22 44 C24 27, 37 18, 51 21"
+                              stroke="#fca5a5"
+                              strokeOpacity="0.45"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                            />
+                            {/* Inner Fold Shadow */}
+                            <path
+                              d="M46 22 C44 29, 44 37, 47 45"
+                              stroke="#7f1d1d"
+                              strokeOpacity="0.35"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                            />
+
+                            {/* Dangling Tip & Fluffy Pom-Pom */}
+                            <g className="santa-pom-swing">
+                              <path
+                                d="M54 18 C64 20, 69 28, 65 36 C60 32, 55 29, 51 27 Z"
+                                fill="#b91c1c"
+                              />
+                              <circle cx="66" cy="37" r="7" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.2" />
+                              <circle cx="64.5" cy="35" r="2.2" fill="#f8fafc" />
+                            </g>
+
+                            {/* Fluffy Layered White Fur Trim */}
+                            <rect
+                              x="10"
+                              y="45"
+                              width="48"
+                              height="13.5"
+                              rx="6.75"
+                              fill="url(#santaFur)"
+                              stroke="#e2e8f0"
+                              strokeWidth="1.2"
+                            />
+                            <circle cx="17" cy="51.5" r="5" fill="#ffffff" />
+                            <circle cx="27" cy="52.5" r="5.5" fill="#ffffff" />
+                            <circle cx="38" cy="52" r="5.5" fill="#ffffff" />
+                            <circle cx="49" cy="51.5" r="5" fill="#ffffff" />
+                          </svg>
+                        </>
+                      )}
+
                       <div>
                         <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">{pkg.name}</h3>
-                        <div className="text-3xl font-extrabold text-blue-600 mb-3">{pkg.price}</div>
+                        {pkg.originalPrice ? (
+                          <div className="mb-3">
+                            <div className="flex items-baseline gap-2.5 flex-wrap">
+                              <span className="text-3xl font-extrabold text-rose-600">{pkg.price}</span>
+                              <span className="text-base font-semibold text-slate-400 line-through">
+                                {pkg.originalPrice}
+                              </span>
+                            </div>
+                            <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-600 border border-rose-200">
+                              Save $1,200+ • Holiday Offer
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="text-3xl font-extrabold text-blue-600 mb-3">{pkg.price}</div>
+                        )}
                         <p className="text-slate-600 text-sm mb-6 leading-relaxed">{pkg.description}</p>
 
                         <ul className="space-y-3 mb-8">
