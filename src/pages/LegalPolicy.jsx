@@ -25,7 +25,7 @@ function LegalPolicy() {
                   1. Corporate Entity &amp; Scope
                 </h2>
                 <p>
-                  This Legal Policy governs the use of the OneTouch Solutions website, digital platforms, software products, and hardware engineering services operated by OneTouch Solutions, headquartered at No 27, Halgasthota, Katunayaka, Sri Lanka.
+                  This Legal Policy governs the use of the OneTouch Solutions website, digital platforms, software products, and hardware engineering services operated by OneTouch Solutions, based in Sri Lanka and serving clients worldwide.
                 </p>
               </section>
 
@@ -70,7 +70,7 @@ function LegalPolicy() {
                     <strong className="text-slate-900">Hotline:</strong> +94 71 469 8430
                   </p>
                   <p>
-                    <strong className="text-slate-900">Address:</strong> No 27, Halgasthota, Katunayaka, Sri Lanka
+                    <strong className="text-slate-900">Global Operations:</strong> Based in Sri Lanka — Serving clients worldwide
                   </p>
                 </div>
               </section>

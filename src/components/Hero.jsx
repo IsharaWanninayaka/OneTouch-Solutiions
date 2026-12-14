@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import CountUp from "./CountUp";
+import SantaFlyover from "./SantaFlyover";
 
 function Hero({ isLoaded = true }) {
   const navigate = useNavigate();
@@ -51,6 +52,9 @@ function Hero({ isLoaded = true }) {
         {/* Background Glowing Ambient Orbs */}
         <div className="glow-orb w-[600px] h-[600px] bg-blue-600/15 top-10 left-1/4 -translate-x-1/2"></div>
         <div className="glow-orb w-[500px] h-[500px] bg-indigo-600/15 bottom-10 right-10"></div>
+
+        {/* Festive Santa & Reindeer Sleigh Corner Flyover */}
+        <SantaFlyover active={isLoaded} />
 
         <div className="container px-4 sm:px-6 md:px-10 lg:px-12 mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
