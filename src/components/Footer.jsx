@@ -44,7 +44,7 @@ const socials = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/ishar_a675?igsh=MTg2ZnBwemw4dDVuMA%3D%3D&utm_source=qr",
+    href: "https://www.instagram.com/onetouchsolutions26/",
     icon: "fab fa-instagram",
     size: "text-2xl sm:text-[1.75rem]",
   },

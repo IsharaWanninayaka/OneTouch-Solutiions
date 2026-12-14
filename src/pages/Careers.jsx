@@ -8,7 +8,7 @@ const OPEN_ROLES = [
     title: "Senior Full-Stack Engineer",
     department: "Web & Cloud",
     type: "Full-Time",
-    location: "Katunayaka / Hybrid",
+    location: "Sri Lanka / Hybrid",
     stack: ["React", "Next.js", "Node.js", "PostgreSQL"],
     summary:
       "Architect and ship high-concurrency SaaS platforms, REST/GraphQL APIs, and enterprise dashboards with clean TypeScript and automated testing.",
@@ -18,7 +18,7 @@ const OPEN_ROLES = [
     title: "Mobile App Engineer (Flutter)",
     department: "Mobile Systems",
     type: "Full-Time",
-    location: "Katunayaka / Hybrid",
+    location: "Sri Lanka / Hybrid",
     stack: ["Flutter", "Dart", "Firebase", "REST APIs"],
     summary:
       "Build fluid 60fps iOS and Android applications with offline-first sync, push telemetry, and intuitive mobile UX.",
@@ -28,7 +28,7 @@ const OPEN_ROLES = [
     title: "Embedded & IoT Systems Engineer",
     department: "Hardware + IoT",
     type: "Full-Time",
-    location: "Katunayaka (On-Site)",
+    location: "Sri Lanka (On-Site)",
     stack: ["ESP32", "Embedded C++", "MQTT", "PCB Design"],
     summary:
       "Develop reliable microcontroller firmware, sensor telemetry pipelines, and OTA update workflows bridging hardware and cloud.",

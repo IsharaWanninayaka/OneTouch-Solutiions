@@ -295,7 +295,7 @@ function Contact() {
     { href: "https://x.com/onetouchso88573?t=2Fmp880ebWi7aKWbXRCulA&s=08", icon: "fab fa-twitter", label: "Twitter" },
     { href: "https://www.facebook.com/profile.php?id=61582138145189&mibextid=LQQJ4d", icon: "fab fa-facebook-f", label: "Facebook" },
     { href: "https://www.linkedin.com/company/oone-touch-solutions/about/?viewAsMember=true", icon: "fab fa-linkedin-in", label: "LinkedIn" },
-    { href: "https://www.instagram.com/ishar_a675?igsh=MTg2ZnBwemw4dDVuMA%3D%3D&utm_source=qr", icon: "fab fa-instagram", label: "Instagram" },
+    { href: "https://www.instagram.com/onetouchsolutions26/", icon: "fab fa-instagram", label: "Instagram" },
   ];
 
   const iconBox =
@@ -432,15 +432,16 @@ function Contact() {
               <div className="relative z-10 p-5 sm:p-7 md:p-8 pt-16 sm:pt-22 md:pt-24 flex flex-col flex-grow justify-between">
                 <div>
                   <div className="space-y-4 sm:space-y-5">
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-center gap-3.5 sm:gap-4">
                       <div className={iconBox}><i className="fas fa-map-marker-alt"></i></div>
                       <div>
-                        <div className="text-xs text-slate-400 font-medium">Headquarters</div>
-                        <div className="text-sm sm:text-base font-semibold mt-0.5 text-slate-900">No 27, Halgasthota, Katunayaka</div>
+                        <div className="text-xs text-slate-400 font-medium">Global Operations</div>
+                        <div className="text-sm sm:text-base font-semibold mt-0.5 text-slate-900">Based in Sri Lanka</div>
+                        <div className="text-xs sm:text-sm text-slate-500 mt-0.5">Serving clients worldwide</div>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-center gap-3.5 sm:gap-4">
                       <div className={iconBox}><i className="fas fa-phone-alt"></i></div>
                       <div>
                         <div className="text-xs text-slate-400 font-medium">Phone support</div>
@@ -451,7 +452,7 @@ function Contact() {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-center gap-3.5 sm:gap-4">
                       <div className={iconBox}><i className="fas fa-envelope"></i></div>
                       <div>
                         <div className="text-xs text-slate-400 font-medium">Official email</div>

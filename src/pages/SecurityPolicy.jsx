@@ -89,7 +89,7 @@ function SecurityPolicy() {
                     <strong className="text-slate-900">Hotline:</strong> +94 71 469 8430
                   </p>
                   <p>
-                    <strong className="text-slate-900">Address:</strong> No 27, Halgasthota, Katunayaka, Sri Lanka
+                    <strong className="text-slate-900">Global Operations:</strong> Based in Sri Lanka — Serving clients worldwide
                   </p>
                 </div>
               </section>
